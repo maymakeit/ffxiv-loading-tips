@@ -684,7 +684,7 @@
       "text": "Already own that minion or orchestrion roll? Consider passing, so someone who doesn't can get it."
     },
     {
-      "id": "duty.pace",
+      "id": "duty.try-tanking",
       "kind": "practical",
       "roles": [
         "healer",
@@ -698,7 +698,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Think the pace is too slow? Offer to tank the next one."
+      "text": "Think the pace is too slow? Try tanking yourself sometime. You'll learn the dungeons, and queues pop fast."
     },
     {
       "id": "duty.dc",
