@@ -69,7 +69,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Main tanking? Keep your tank stance on. Without it, enmity drifts to the DPS."
+      "text": "Main tanking? Don't forget to put tank stance on! Without it, enmity drifts to the DPS."
     },
     {
       "id": "tank.move-less",
