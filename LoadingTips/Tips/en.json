@@ -121,7 +121,7 @@
       "text": "Agree on the tank swap order with your co-tank before the pull. Provoke and Shirk do the rest."
     },
     {
-      "id": "tank.route",
+      "id": "tank.new-tank",
       "kind": "practical",
       "roles": [
         "tank"
@@ -133,7 +133,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Not sure of the route? Say so. Nobody minds a slower first run, but everyone minds a wipe."
+      "text": "Sprout, or trying out tanking? Say so at the start. Parties are far more patient when they know."
     },
     {
       "id": "healer.dps-gcds",
