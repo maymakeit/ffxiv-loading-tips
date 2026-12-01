@@ -665,7 +665,7 @@
       "text": "Vote kicks are for real problems, not for someone who is still learning."
     },
     {
-      "id": "duty.need",
+      "id": "duty.pass-owned",
       "kind": "practical",
       "roles": [
         "any"
@@ -681,7 +681,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Roll Need only on gear your current job can use. Need on everything is legal, but rude."
+      "text": "Already own that minion or orchestrion roll? Consider passing, so someone who doesn't can get it."
     },
     {
       "id": "duty.pace",
