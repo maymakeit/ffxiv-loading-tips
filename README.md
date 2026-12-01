@@ -8,7 +8,7 @@ Early development. Type `/tips` in game to open the settings.
 
 ## Building
 
-1. Install the .NET 9 SDK and XIVLauncher, and launch the game once with Dalamud so the dev assemblies exist.
+1. Install the .NET 10 SDK and XIVLauncher, and launch the game once with Dalamud so the dev assemblies exist.
 2. `dotnet build LoadingTips/LoadingTips.csproj -c Release`
 3. In game, open `/xlsettings` → Experimental, add the full path to `LoadingTips/bin/x64/Release/LoadingTips/LoadingTips.dll` as a dev plugin location, then enable it in `/xlplugins` → Dev Tools.
 
