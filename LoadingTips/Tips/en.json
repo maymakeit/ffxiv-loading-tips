@@ -1811,6 +1811,54 @@
       "text": "Black magic was born in the Fifth Astral Era. Mhach's war with Amdapor drained the land and helped bring an Umbral Era."
     },
     {
+      "id": "lore.black-mage-hat",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A Black Mage's wide hat is a relic of Mhach, made to shield the eyes from the cursed gaze many voidsent have."
+    },
+    {
+      "id": "lore.black-mage-eyecloth",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Voidsent gazes were so dangerous that some Black Mage hats came with a cloth to blindfold one eye completely."
+    },
+    {
+      "id": "lore.shatotto-hat",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The first black mages, like the sorceress Shatotto, likely never wore the big hat. It only became needed with voidmagic."
+    },
+    {
       "id": "lore.thavnair-2",
       "kind": "lore",
       "roles": [
