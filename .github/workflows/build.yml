@@ -6,6 +6,12 @@ on:
   pull_request:
 
 jobs:
+  validate-tips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/validate_tips.py
+
   build:
     runs-on: windows-latest
     steps:
