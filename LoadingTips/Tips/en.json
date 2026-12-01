@@ -331,7 +331,7 @@
       "text": "Let the tank pull. A DPS who pulls first becomes the tank, and the healer may not agree."
     },
     {
-      "id": "dps.buffs",
+      "id": "dps.hitbox",
       "kind": "practical",
       "roles": [
         "dps"
@@ -346,7 +346,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Party buffs are strongest when they line up. Watch for the group's burst window."
+      "text": "Stand at the edge of the boss's target ring, not inside it. You'll have less distance to cover when you dodge."
     },
     {
       "id": "dps.ranged-move",
