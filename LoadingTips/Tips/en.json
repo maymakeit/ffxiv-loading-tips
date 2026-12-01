@@ -1150,7 +1150,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "A triangle over a player's head, the \"danger dorito\", means follow them. They know where the safe spots are."
+      "text": "A triangle sign the party puts over a player's head, the \"danger dorito\", means follow them. They know the safe spots."
     },
     {
       "id": "lore.aetherytes",
@@ -2164,7 +2164,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Japanese players call following the dorito \"Pikmin\" strats. Stay close to your leader, little Pikmin."
+      "text": "Following the danger dorito turns the whole party into Pikmin. Stay close to your leader, little ones."
     }
   ]
 }
