@@ -1,0 +1,9 @@
+{
+  "Author": "maymakeit",
+  "Name": "Loading Tips",
+  "Punchline": "Practical tips, lore and jokes on your loading screens.",
+  "Description": "Shows a short tip whenever you change zones: role and duty etiquette, spoiler-safe lore about where you're going, and a bit of community humor. English and Hungarian.",
+  "ApplicableVersion": "any",
+  "Tags": ["ui", "tips", "loading", "hungarian"],
+  "RepoUrl": "https://github.com/maymakeit/ffxiv-loading-tips"
+}

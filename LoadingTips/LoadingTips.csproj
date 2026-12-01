@@ -1,0 +1,9 @@
+<Project Sdk="Dalamud.NET.Sdk/13.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Description>Shows short tips, lore and jokes on loading screens.</Description>
+    <PackageProjectUrl>https://github.com/maymakeit/ffxiv-loading-tips</PackageProjectUrl>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>
