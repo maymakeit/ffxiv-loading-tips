@@ -758,6 +758,22 @@
       "text": "Orange ground markers show where an attack will land. Step out before the cast bar finishes."
     },
     {
+      "id": "duty.enemy-families",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Enemy families share attacks: morbols love Bad Breath, many voidsent use gaze attacks. Know the lore, dodge the move."
+    },
+    {
       "id": "qol.return",
       "kind": "practical",
       "roles": [
