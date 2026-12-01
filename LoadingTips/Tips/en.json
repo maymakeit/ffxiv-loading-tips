@@ -870,7 +870,7 @@
       "text": "The Hunting Log gives easy experience in each job's early levels."
     },
     {
-      "id": "qol.roulettes",
+      "id": "qol.status-hover",
       "kind": "practical",
       "roles": [
         "any"
@@ -883,7 +883,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Daily roulettes give a large bonus once a day. A great way to level your other jobs."
+      "text": "Hover over any status icon, on you or an enemy, to read what it does. Handy in unfamiliar fights."
     },
     {
       "id": "qol.desynth",
