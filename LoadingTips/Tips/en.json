@@ -934,6 +934,38 @@
       "text": "Right-click an item and choose Search for Item to check its market board listings."
     },
     {
+      "id": "qol.autotranslate-tab",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Type the start of a word in chat and press Tab. Auto-translate suggests phrases every player sees in their own language."
+    },
+    {
+      "id": "qol.autotranslate-arrows",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Text between green and red arrows in chat is auto-translated. Players on other languages read it in theirs."
+    },
+    {
       "id": "qol.camera",
       "kind": "practical",
       "roles": [
