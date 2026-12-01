@@ -985,6 +985,24 @@
       "text": "Zoom the camera out. Seeing more of the floor makes ground markers much easier to dodge."
     },
     {
+      "id": "qol.battle-effects",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Turn down other players' battle effects in your settings. Less sparkle on screen makes the boss's tells easier to spot."
+    },
+    {
       "id": "qol.duty-support",
       "kind": "practical",
       "roles": [
