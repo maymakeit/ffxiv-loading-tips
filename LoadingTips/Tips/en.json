@@ -1135,6 +1135,24 @@
       "text": "\"No bonus\" in a party listing means only players who already cleared that fight should join."
     },
     {
+      "id": "community.danger-dorito",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A triangle over a player's head, the \"danger dorito\", means follow them. They know where the safe spots are."
+    },
+    {
       "id": "lore.aetherytes",
       "kind": "lore",
       "roles": [
@@ -2129,6 +2147,24 @@
       "requiresQuest": null,
       "lastChecked": null,
       "text": "A Dancer just picked you as their partner. Act cool."
+    },
+    {
+      "id": "humor.pikmin",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Japanese players call following the dorito \"Pikmin\" strats. Stay close to your leader, little Pikmin."
     }
   ]
 }
