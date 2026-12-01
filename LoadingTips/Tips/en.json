@@ -169,7 +169,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Several players down? Raise anyone else who can raise first, so you share the recovery."
+      "text": "Several players down? Raise the co-healer and anyone else who can raise first, so you share the recovery."
     },
     {
       "id": "healer.ogcd-first",
