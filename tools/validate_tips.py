@@ -10,6 +10,7 @@ import sys
 MAX_LEN = 140
 KINDS = {"practical", "lore", "humor"}
 ROLES = {"any", "tank", "healer", "dps"}
+DPS_TYPES = {"melee", "ranged", "caster"}
 DUTIES = {"any", "overworld", "dungeon", "trial", "raid", "alliance", "pvp", "field"}
 EXPANSIONS = {None, "arr", "hw", "sb", "shb", "ew", "dt"}
 
@@ -29,6 +30,11 @@ for tip in pack["tips"]:
         err(f"unknown kind {tip.get('kind')!r}")
     if not set(tip.get("roles", [])) <= ROLES:
         err(f"unknown role in {tip.get('roles')}")
+    dps_types = set(tip.get("dpsTypes", []))
+    if not dps_types <= DPS_TYPES:
+        err(f"unknown dpsType in {tip.get('dpsTypes')}")
+    if dps_types and "dps" not in tip.get("roles", []):
+        err("dpsTypes needs the dps role")
     if not set(tip.get("duties", [])) <= DUTIES:
         err(f"unknown duty in {tip.get('duties')}")
     if tip.get("expansion") not in EXPANSIONS:

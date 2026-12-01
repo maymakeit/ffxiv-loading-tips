@@ -8,6 +8,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -26,6 +27,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -41,6 +43,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -59,6 +62,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -77,6 +81,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -95,6 +100,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -110,6 +116,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "raid",
         "alliance"
@@ -126,6 +133,7 @@
       "roles": [
         "tank"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -141,6 +149,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -159,6 +168,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -177,6 +187,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -195,6 +206,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -213,6 +225,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -231,6 +244,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -249,6 +263,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -267,6 +282,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -285,6 +301,7 @@
       "roles": [
         "healer"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -302,6 +319,9 @@
       "kind": "practical",
       "roles": [
         "dps"
+      ],
+      "dpsTypes": [
+        "melee"
       ],
       "duties": [
         "dungeon",
@@ -321,6 +341,7 @@
       "roles": [
         "dps"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -335,6 +356,9 @@
       "kind": "practical",
       "roles": [
         "dps"
+      ],
+      "dpsTypes": [
+        "melee"
       ],
       "duties": [
         "dungeon",
@@ -354,6 +378,9 @@
       "roles": [
         "dps"
       ],
+      "dpsTypes": [
+        "ranged"
+      ],
       "duties": [
         "dungeon",
         "trial",
@@ -371,6 +398,9 @@
       "kind": "practical",
       "roles": [
         "dps"
+      ],
+      "dpsTypes": [
+        "ranged"
       ],
       "duties": [
         "dungeon",
@@ -390,6 +420,10 @@
       "roles": [
         "dps"
       ],
+      "dpsTypes": [
+        "melee",
+        "caster"
+      ],
       "duties": [
         "dungeon",
         "trial",
@@ -408,6 +442,7 @@
       "roles": [
         "dps"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -426,6 +461,7 @@
       "roles": [
         "dps"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -441,6 +477,9 @@
       "roles": [
         "tank",
         "dps"
+      ],
+      "dpsTypes": [
+        "ranged"
       ],
       "duties": [
         "dungeon",
@@ -460,6 +499,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -478,6 +518,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -496,6 +537,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -514,6 +556,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -532,6 +575,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -550,6 +594,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -568,6 +613,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -586,6 +632,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -604,6 +651,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -622,6 +670,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -641,6 +690,7 @@
         "healer",
         "dps"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -656,6 +706,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -674,6 +725,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -692,6 +744,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -710,6 +763,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -725,6 +779,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -740,6 +795,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -755,6 +811,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -770,6 +827,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -785,6 +843,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "overworld"
       ],
@@ -800,6 +859,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "overworld"
       ],
@@ -815,6 +875,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -830,6 +891,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -845,6 +907,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -860,6 +923,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon",
         "trial",
@@ -878,6 +942,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "dungeon"
       ],
@@ -893,6 +958,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -910,6 +976,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -927,6 +994,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -944,6 +1012,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -961,6 +1030,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -978,6 +1048,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -995,6 +1066,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1012,6 +1084,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1029,6 +1102,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1046,6 +1120,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1063,6 +1138,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1080,6 +1156,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1097,6 +1174,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1114,6 +1192,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1131,6 +1210,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1148,6 +1228,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1165,6 +1246,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1182,6 +1264,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1199,6 +1282,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1216,6 +1300,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1233,6 +1318,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1250,6 +1336,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1267,6 +1354,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1284,6 +1372,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1301,6 +1390,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1318,6 +1408,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1335,6 +1426,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1352,6 +1444,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1369,6 +1462,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1386,6 +1480,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1403,6 +1498,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1418,6 +1514,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1433,6 +1530,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1448,6 +1546,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1463,6 +1562,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1478,6 +1578,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1493,6 +1594,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1508,6 +1610,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1523,6 +1626,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1538,6 +1642,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1553,6 +1658,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1568,6 +1674,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1583,6 +1690,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1598,6 +1706,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1613,6 +1722,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1628,6 +1738,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1643,6 +1754,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1658,6 +1770,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1673,6 +1786,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
@@ -1688,6 +1802,7 @@
       "roles": [
         "any"
       ],
+      "dpsTypes": [],
       "duties": [
         "any"
       ],
