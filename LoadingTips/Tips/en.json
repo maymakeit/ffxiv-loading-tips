@@ -953,26 +953,27 @@
       "text": "Duty Support lets you run many story dungeons with NPCs. No queue, no pressure."
     },
     {
-      "id": "lore.limsa",
-      "kind": "lore",
+      "id": "community.jump-come-here",
+      "kind": "practical",
       "roles": [
         "any"
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
       ],
-      "expansion": "arr",
-      "zones": [
-        "Limsa Lominsa"
-      ],
+      "expansion": null,
+      "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Limsa Lominsa is ruled by an Admiral, and many of its sailors were once pirates. Some still are."
+      "text": "A player jumping on the spot usually means \"come here\" or \"look at this\". Go see what they found."
     },
     {
-      "id": "lore.gridania",
-      "kind": "lore",
+      "id": "community.sprout",
+      "kind": "practical",
       "roles": [
         "any"
       ],
@@ -980,34 +981,161 @@
       "duties": [
         "any"
       ],
-      "expansion": "arr",
-      "zones": [
-        "Gridania"
-      ],
+      "expansion": null,
+      "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Gridania lives by the will of the forest's elementals. Not even a tree is cut without their consent."
+      "text": "The green leaf next to a name marks a new player. Patient veterans make the next generation of good ones."
     },
     {
-      "id": "lore.uldah",
-      "kind": "lore",
+      "id": "community.cs",
+      "kind": "practical",
       "roles": [
         "any"
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
       ],
-      "expansion": "arr",
-      "zones": [
-        "Ul'dah"
-      ],
+      "expansion": null,
+      "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Ul'dah grew rich on mining and trade. In the city of gold, nearly everything has a price."
+      "text": "\"CS\" in party chat means someone is watching a cutscene. Wait for them before the pull."
     },
     {
-      "id": "lore.mor-dhona",
+      "id": "community.w2w",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"W2W\" means wall to wall: the tank pulls everything up to the next locked gate in one go."
+    },
+    {
+      "id": "community.kill-order",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Numbered attack signs above enemies show the kill order. Hit 1 first, then 2, and so on."
+    },
+    {
+      "id": "community.gaze",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "An eye icon on an enemy's cast means a gaze attack. Turn your back to it before the cast finishes."
+    },
+    {
+      "id": "community.slidecast",
+      "kind": "practical",
+      "roles": [
+        "healer",
+        "dps"
+      ],
+      "dpsTypes": [
+        "caster"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "You can start moving just before a cast bar finishes. Players call it slidecasting, and it keeps your casts going."
+    },
+    {
+      "id": "community.o7",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"o/\" in chat is a wave and \"o7\" is a salute. Wave back; it's free."
+    },
+    {
+      "id": "community.fake-melee",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "ranged",
+        "caster"
+      ],
+      "duties": [
+        "raid",
+        "trial"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"Fake melee\" means a ranged DPS stands in melee range to take the melee spots in a mechanic."
+    },
+    {
+      "id": "community.no-bonus",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"No bonus\" in a party listing means only players who already cleared that fight should join."
+    },
+    {
+      "id": "lore.aetherytes",
       "kind": "lore",
       "roles": [
         "any"
@@ -1017,12 +1145,60 @@
         "any"
       ],
       "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Teleport fees aren't a tax: they repay the Ul'dahn investors who funded rebuilding the aetherytes after the Calamity."
+    },
+    {
+      "id": "lore.primals",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Beat a primal and it can still return: its worshippers just need enough crystals and faith to summon it again."
+    },
+    {
+      "id": "lore.tonberries",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Tonberries were once people. They descend from the folk of Nym, shrunk over generations by a strange illness."
+    },
+    {
+      "id": "lore.the-ruby-sea",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
       "zones": [
-        "Mor Dhona"
+        "The Ruby Sea"
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Crystal covers Mor Dhona, and Revenant's Toll is a town built by adventurers where few others dared settle."
+      "text": "Unlike the Sahagin, Kojin have no gills. They live underwater in bubbles of air conjured by magic."
     },
     {
       "id": "lore.coerthas",
@@ -1040,133 +1216,7 @@
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Coerthas wasn't always frozen. Its endless winter only came with the Calamity."
-    },
-    {
-      "id": "lore.thanalan",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "arr",
-      "zones": [
-        "Western Thanalan"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Thanalan's deserts hide the ruins of old kingdoms beneath the sand."
-    },
-    {
-      "id": "lore.wineport",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "arr",
-      "zones": [
-        "Eastern La Noscea"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Wineport's vineyards supply much of the wine poured in Eorzea's taverns."
-    },
-    {
-      "id": "lore.gold-saucer",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "arr",
-      "zones": [
-        "The Gold Saucer"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "The Gold Saucer is Eorzea's playground: chocobo races, card matches and games of chance."
-    },
-    {
-      "id": "lore.ishgard",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "hw",
-      "zones": [
-        "Foundation"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Ishgard has fought the dragons for a thousand years, and its walls and people show it."
-    },
-    {
-      "id": "lore.halone",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "hw",
-      "zones": [
-        "Foundation"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Ishgard's people pray to Halone, the Fury, and its knights swear their oaths in her name."
-    },
-    {
-      "id": "lore.sea-of-clouds",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "hw",
-      "zones": [
-        "The Sea of Clouds"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "The bird-like Vanu Vanu make their homes on the floating islands of the Sea of Clouds."
-    },
-    {
-      "id": "lore.idyllshire",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "hw",
-      "zones": [
-        "Idyllshire"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Idyllshire is a Goblin town built in the ruins of an old Sharlayan colony."
+      "text": "Coerthas was green woodland before the Calamity. Its endless snow only came with the Calamity."
     },
     {
       "id": "lore.kugane",
@@ -1184,10 +1234,10 @@
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Hingashi keeps its borders closed. Kugane is the one port where foreign ships may trade."
+      "text": "In Hingashi an aetheryte is a tenkonto, and only the secretive Onishishu guild may build or repair one."
     },
     {
-      "id": "lore.rhalgrs-reach",
+      "id": "lore.idyllshire",
       "kind": "lore",
       "roles": [
         "any"
@@ -1196,16 +1246,16 @@
       "duties": [
         "any"
       ],
-      "expansion": "sb",
+      "expansion": "hw",
       "zones": [
-        "Rhalgr's Reach"
+        "Idyllshire"
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Rhalgr's Reach is the base of the Ala Mhigan resistance, hidden in the mountains near the border."
+      "text": "Idyllshire is laid out like a book: its gates are the Prologue and Epilogue, and the Cenotaph between them is the spine."
     },
     {
-      "id": "lore.azim-steppe",
+      "id": "lore.mor-dhona",
       "kind": "lore",
       "roles": [
         "any"
@@ -1214,16 +1264,16 @@
       "duties": [
         "any"
       ],
-      "expansion": "sb",
+      "expansion": "arr",
       "zones": [
-        "The Azim Steppe"
+        "Mor Dhona"
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "The Au Ra tribes of the Azim Steppe settle who leads by contest. The winner speaks for all."
+      "text": "Revenant's Toll is a grim name: few villagers got out before falling airships crushed their homes."
     },
     {
-      "id": "lore.ruby-sea",
+      "id": "lore.chimeras",
       "kind": "lore",
       "roles": [
         "any"
@@ -1232,106 +1282,16 @@
       "duties": [
         "any"
       ],
-      "expansion": "sb",
+      "expansion": "hw",
       "zones": [
-        "The Ruby Sea"
+        "Azys Lla"
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "The turtle-like Kojin sail the Ruby Sea as traders and keen collectors of treasure."
+      "text": "Naturalists file chimeras as unclassifiable. Azys Lla hints why: the Allagans likely bred them in labs."
     },
     {
-      "id": "lore.yanxia",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "sb",
-      "zones": [
-        "Yanxia"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Yanxia's rivers and rice fields fed Doma, a nation proud of its long traditions."
-    },
-    {
-      "id": "lore.crystarium",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "shb",
-      "zones": [
-        "The Crystarium"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "The Crystarium grew around a crystal tower, and its people come from every corner of Norvrandt."
-    },
-    {
-      "id": "lore.eulmore",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "shb",
-      "zones": [
-        "Eulmore"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "In Eulmore, the wealthy live high in the tower while everyone else lives at its feet."
-    },
-    {
-      "id": "lore.il-mheg",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "shb",
-      "zones": [
-        "Il Mheg"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Il Mheg belongs to the fae, who love games and tricks. Be careful what you promise them."
-    },
-    {
-      "id": "lore.endless-day",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "shb",
-      "zones": [
-        "The Crystarium"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Norvrandt's sky is stuck in daylight. Many who live there have never seen a night sky."
-    },
-    {
-      "id": "lore.raktika",
+      "id": "lore.rak-tika-greatwood",
       "kind": "lore",
       "roles": [
         "any"
@@ -1346,61 +1306,7 @@
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "The Rak'tika Greatwood is home to the Night's Blessed, who keep the old ways of the forest."
-    },
-    {
-      "id": "lore.old-sharlayan",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "ew",
-      "zones": [
-        "Old Sharlayan"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Old Sharlayan is a city of scholars, more inclined to study the world than to step into it."
-    },
-    {
-      "id": "lore.studium",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "ew",
-      "zones": [
-        "Old Sharlayan"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Old Sharlayan's Studium trains scholars in nearly every field, from medicine to astronomy."
-    },
-    {
-      "id": "lore.thavnair",
-      "kind": "lore",
-      "roles": [
-        "any"
-      ],
-      "dpsTypes": [],
-      "duties": [
-        "any"
-      ],
-      "expansion": "ew",
-      "zones": [
-        "Radz-at-Han"
-      ],
-      "requiresQuest": null,
-      "lastChecked": null,
-      "text": "Radz-at-Han is a city of alchemists and merchants, and its markets never seem to sleep."
+      "text": "Rak'tika's giant trees overgrew the capital of the Ronkan Empire. Its stone ruins still lie beneath the canopy."
     },
     {
       "id": "lore.labyrinthos",
@@ -1418,10 +1324,10 @@
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Labyrinthos lies deep beneath Sharlayan, a hidden world under an artificial sky."
+      "text": "Those blocky grapes in Labyrinthos? A Sharlayan prototype strain bred to travel well, looks be damned."
     },
     {
-      "id": "lore.tuliyollal",
+      "id": "lore.pictomancer",
       "kind": "lore",
       "roles": [
         "any"
@@ -1431,15 +1337,13 @@
         "any"
       ],
       "expansion": "dt",
-      "zones": [
-        "Tuliyollal"
-      ],
+      "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Tuliyollal is the capital of Tural, where the next ruler must be chosen through a contest of succession."
+      "text": "Pictomancy traces to Archon Relm, a wandering artist who swapped her staff for an enchanted brush."
     },
     {
-      "id": "lore.tural-peoples",
+      "id": "lore.primals-2",
       "kind": "lore",
       "roles": [
         "any"
@@ -1448,16 +1352,14 @@
       "duties": [
         "any"
       ],
-      "expansion": "dt",
-      "zones": [
-        "Tuliyollal"
-      ],
+      "expansion": "arr",
+      "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Many peoples call Tural home, and Tuliyollal's markets serve food from all of them."
+      "text": "Tempering changes bodies: Leviathan's \"drowned\" grow wavekin features, and Ramuh's tempered sylphs grow long beards."
     },
     {
-      "id": "lore.kozamauka",
+      "id": "lore.aetherytes-2",
       "kind": "lore",
       "roles": [
         "any"
@@ -1466,16 +1368,156 @@
       "duties": [
         "any"
       ],
-      "expansion": "dt",
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Aetherytes are the planet's aether made solid. Attuning means your own aether learns to resonate with one."
+    },
+    {
+      "id": "lore.la-noscea",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
       "zones": [
-        "Kozama'uka"
+        "Lower La Noscea"
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Kozama'uka is a land of jungle and rivers, home to the frog-like Hanu Hanu."
+      "text": "La Noscea is named for a navigator who died of scurvy just two days before his ship finally reached land."
     },
     {
-      "id": "lore.pelupelu",
+      "id": "lore.samurai",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Samurai's three Sen are Setsu, Getsu and Ka: snow, moon and flower, a classic trio of Japanese seasonal art."
+    },
+    {
+      "id": "lore.gridania",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Gridania"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Gridanian loggers may fell only trees the Hearers allow, and must plant a seedling for every one they cut."
+    },
+    {
+      "id": "lore.dravanian-hinterlands",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Dravanian Hinterlands"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Daggers never got a new name: Sharlayan scholars proposed more names than there were stone columns."
+    },
+    {
+      "id": "lore.the-lochs",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Lochs"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Beneath salty Loch Seld lie the ruins of Skalla, a stone city drowned when floods filled its ravine."
+    },
+    {
+      "id": "lore.ul-dah",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Ul'dah"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Ul'dah began as a well: Lalafell found water beneath Thanalan's dry ground, and a city grew around it."
+    },
+    {
+      "id": "lore.il-mheg",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "shb",
+      "zones": [
+        "Il Mheg"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Il Mheg was once the human kingdom of Voeburt, until the Flood of Light drove people out and the fae moved in."
+    },
+    {
+      "id": "lore.thavnair",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "ew",
+      "zones": [
+        "Thavnair"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Radz-at-Han, birthplace of modern alchemy, kept Garlemald at bay with a treaty rather than an army."
+    },
+    {
+      "id": "lore.urqopacha",
       "kind": "lore",
       "roles": [
         "any"
@@ -1490,7 +1532,283 @@
       ],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "The small, cheerful Pelupelu are Tural's travelling merchants, and they'll trade with almost anyone."
+      "text": "Urqopacha's name comes from Quechua, an Andean language, and means roughly \"land of sierras.\""
+    },
+    {
+      "id": "lore.mor-dhona-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Mor Dhona"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Keeper of the Lake is the wreck of the Garlean flagship Agrius, with a great wyrm's body still coiled around it."
+    },
+    {
+      "id": "lore.kugane-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "Kugane"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Hingan baths are traditionally taken nude, but cosmopolitan Kugane asks bathers to wear a suit."
+    },
+    {
+      "id": "lore.primals-3",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A primal keeps its body by draining the land's life. Lush country near a summoning can wither into waste."
+    },
+    {
+      "id": "lore.dragoon",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Dragoon skills borrow Norse myth: Geirskogul is a valkyrie, and Nastrond is the hall where Nidhogg gnaws the dead."
+    },
+    {
+      "id": "lore.dravanian-hinterlands-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Dravanian Hinterlands"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Sharlayans planned to leave Dravania over years, then emptied their colony in one evening after Ala Mhigo fell."
+    },
+    {
+      "id": "lore.the-fringes",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Fringes"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Legend says the first monk punched a mountain for decades, until the hollow became the first temple of the Fist."
+    },
+    {
+      "id": "lore.ninja",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The ninja's mudras Ten, Chi and Jin mean Heaven, Earth and Man. Fumble the signs and you get a rabbit."
+    },
+    {
+      "id": "lore.viper",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Turali hunters built the viper style by studying a deadly serpent, so they could face the dreaded tural vidraal."
+    },
+    {
+      "id": "lore.limsa-lominsa",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Limsa Lominsa"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Piracy is illegal in Limsa Lominsa. Privateering isn't, as long as the ship you plunder is Garlean."
+    },
+    {
+      "id": "lore.the-azim-steppe",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Azim Steppe"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "On the Steppe, khaat means lake, khaal river and khaa spring. Azim Khaat is simply Azim's Lake."
+    },
+    {
+      "id": "lore.yak-t-el",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [
+        "Yak T'el"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Yak T'el's blue pools are cenotes: natural wells that form when water fills collapsed sinkholes."
+    },
+    {
+      "id": "lore.sea-of-clouds",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Sea of Clouds"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Sea of Clouds' wisent were meant to be farmed for meat, milk and hides. The plan failed and the herd went feral."
+    },
+    {
+      "id": "lore.calendar",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "An Eorzean moon lasts 32 days, four weeks of eight. A full Eorzean year passes in about 18 and a half real days."
+    },
+    {
+      "id": "lore.yanxia",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "Yanxia"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Folk of the Gensui Chain eat three meals a day, not the usual two, and boast of it as proof of plenty."
+    },
+    {
+      "id": "lore.black-mage",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Black magic was born in the Fifth Astral Era. Mhach's war with Amdapor drained the land and helped bring an Umbral Era."
+    },
+    {
+      "id": "lore.thavnair-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "ew",
+      "zones": [
+        "Thavnair"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Khadga looks like a giant sword. Legend says it was forged for war, then sealed in stone when peace was chosen."
     },
     {
       "id": "humor.lala-glamour",
