@@ -1605,7 +1605,7 @@
       "text": "Moogles have opinions about your glamour. They're just too polite to say so, kupo."
     },
     {
-      "id": "humor.glamour-gil",
+      "id": "humor.jumper",
       "kind": "humor",
       "roles": [
         "any"
@@ -1618,7 +1618,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "You've spent more gil on glamour than on gear. Nobody's judging. Except the Lalafell."
+      "text": "That player jumping through the whole dungeon isn't lost. They're just happy to be here."
     },
     {
       "id": "humor.healer-buttons",
