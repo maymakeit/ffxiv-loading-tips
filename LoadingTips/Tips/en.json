@@ -1637,7 +1637,7 @@
       "text": "The healer isn't ignoring you. The healer is pressing seventeen buttons at once."
     },
     {
-      "id": "humor.fantasia",
+      "id": "humor.repairs-vs-glamour",
       "kind": "humor",
       "roles": [
         "any"
@@ -1650,7 +1650,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "Gil spent on repairs: minimal. Gil spent on Fantasias: let's not talk about it."
+      "text": "Gil spent on repairs: minimal. Gil spent on glamour: let's not talk about it."
     },
     {
       "id": "humor.wipe",
