@@ -1893,7 +1893,7 @@
       "text": "Khadga looks like a giant sword. Legend says it was forged for war, then sealed in stone when peace was chosen."
     },
     {
-      "id": "humor.lala-glamour",
+      "id": "humor.lala-strides",
       "kind": "humor",
       "roles": [
         "any"
@@ -1906,7 +1906,7 @@
       "zones": [],
       "requiresQuest": null,
       "lastChecked": null,
-      "text": "The Lalafell in your party is judging your glamour."
+      "text": "The Lalafell in your party makes greater strides for success. Literally."
     },
     {
       "id": "humor.floor-tank",
