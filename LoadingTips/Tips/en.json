@@ -367,6 +367,24 @@
       "text": "Physical ranged can attack on the move, so you're often the best one to handle a moving mechanic."
     },
     {
+      "id": "dps.ranged-heal-range",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Physical ranged: your reach is long, but your healer's area heals aren't. Stay close enough to catch them."
+    },
+    {
       "id": "dps.addle-feint",
       "kind": "practical",
       "roles": [
