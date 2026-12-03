@@ -90,7 +90,7 @@ public sealed class TipOverlay : Window
         ImGui.TextWrapped(service.CurrentText ?? "");
     }
 
-    // In the login queue, sit lower so the box clears the queue dialog and Waitingway's window under it.
+    // In the login queue, sit lower so the box clears the queue dialog and anything drawn under it.
     private static float BottomFor(string reason) => reason == "login queue" ? 0.95f : 0.82f;
 
     private static Vector4 AccentFor(string? kind) => kind switch

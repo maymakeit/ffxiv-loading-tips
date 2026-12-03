@@ -6,7 +6,6 @@ namespace LoadingTips.GameData;
 public static class LobbyLookup
 {
     // The lobby's update stage while waiting in the login queue ("The server is currently congested").
-    // Same check Waitingway uses; works in every client language, unlike matching the dialog text.
     private const int LoginQueueStage = 31;
 
     public static unsafe int UpdateStage()
