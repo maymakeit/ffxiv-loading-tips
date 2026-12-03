@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace LoadingTips.GameData;
@@ -14,7 +15,7 @@ public static class AddonText
         return !addon.IsNull && addon.IsVisible;
     }
 
-    /// <summary>All text in the addon's text nodes joined with spaces, or "" when it isn't visible.</summary>
+    /// <summary>The addon's message text (the prompt for SelectOk, otherwise every text node joined), or "" when it isn't visible.</summary>
     public static unsafe string Read(string name)
     {
         if (!IsVisible(name))
@@ -23,6 +24,15 @@ public static class AddonText
         if (unit == null)
             return "";
 
+        // SelectOk (the login queue dialog) has a typed prompt node, so read just the message.
+        if (name == "SelectOk")
+        {
+            var prompt = ((AddonSelectOk*)unit)->PromptText;
+            if (prompt != null)
+                return prompt->NodeText.ToString();
+        }
+
+        // Any other addon: join every text node.
         var parts = new List<string>();
         var nodes = unit->UldManager;
         for (var i = 0; i < nodes.NodeListCount; i++)
