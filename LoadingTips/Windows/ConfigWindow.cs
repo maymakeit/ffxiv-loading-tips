@@ -1,8 +1,11 @@
 using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
+using LoadingTips.Core;
+using LoadingTips.GameData;
 
 namespace LoadingTips.Windows;
 
@@ -86,6 +89,35 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.ShowHumor = humor;
             Config.Save();
         }
+
+        var loadingSeconds = Config.LoadingRotateSeconds;
+        ImGui.SetNextItemWidth(120);
+        if (ImGui.InputInt("Seconds per tip on long loading screens", ref loadingSeconds))
+        {
+            Config.LoadingRotateSeconds = Math.Clamp(loadingSeconds, 5, 120);
+            Config.Save();
+        }
+        ImGui.TextDisabled("A tip only counts as seen once it was up long enough to read; shorter ones come back later.");
+
+        ImGui.Spacing();
+        ImGui.TextUnformatted("Extra places");
+
+        var queue = Config.ShowDuringLoginQueue;
+        if (ImGui.Checkbox("Show tips in the login queue (\"The server is currently congested.\")", ref queue))
+        {
+            Config.ShowDuringLoginQueue = queue;
+            Config.Save();
+        }
+        if (Config.ShowDuringLoginQueue)
+        {
+            var seconds = Config.LoginQueueRotateSeconds;
+            ImGui.SetNextItemWidth(120);
+            if (ImGui.InputInt("Seconds per tip in the queue", ref seconds))
+            {
+                Config.LoginQueueRotateSeconds = Math.Clamp(seconds, 5, 300);
+                Config.Save();
+            }
+        }
     }
 
     private static string LanguageLabel(TipLanguage language) => language switch
@@ -96,15 +128,93 @@ public sealed class ConfigWindow : Window, IDisposable
         _ => language.ToString(),
     };
 
+    /// <summary>
+    /// The plugin turns off Dalamud's automatic UI hiding so the tip box can draw on loading screens.
+    /// Hide this window ourselves in the same situations, unless the Debug option keeps it up.
+    /// </summary>
+    public override bool DrawConditions()
+    {
+        if (Config.KeepSettingsWindowVisible)
+            return true;
+        var condition = Plugin.Condition;
+        return !(Plugin.GameGui.GameUiHidden
+                 || Plugin.ClientState.IsGPosing
+                 || condition[ConditionFlag.OccupiedInCutSceneEvent]
+                 || condition[ConditionFlag.WatchingCutscene78]
+                 || condition[ConditionFlag.BetweenAreas]
+                 || condition[ConditionFlag.BetweenAreas51]);
+    }
+
     private void DrawDebugTab()
     {
-        ImGui.TextUnformatted($"Territory: {Plugin.ClientState.TerritoryType}");
-        ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}");
-        ImGui.TextUnformatted($"Tip language setting: {Config.Language}");
+        var service = plugin.TipService;
+        var context = service.BuildContext();
 
-        ImGui.Spacing();
-        ImGui.TextDisabled("Force-show, spoiler gate state and shuffle-bag view arrive in step 2.");
+        var keepVisible = Config.KeepSettingsWindowVisible;
+        if (ImGui.Checkbox("Keep this window up during loading screens, cutscenes and GPose", ref keepVisible))
+        {
+            Config.KeepSettingsWindowVisible = keepVisible;
+            Config.Save();
+        }
+        ImGui.Separator();
+
+        uint territory = Plugin.ClientState.IsLoggedIn ? Plugin.ClientState.TerritoryType : 0u;
+        ImGui.TextUnformatted(territory == 0
+            ? "Territory: none (not logged in)"
+            : $"Territory: {territory} ({TerritoryLookup.PlaceNameFor(territory) ?? "unknown"})");
+        ImGui.TextUnformatted($"Duty type: {context.Duty ?? "unknown"}");
+        ImGui.TextUnformatted($"Role: {context.Role ?? "unknown"}{(context.DpsType != null ? $" ({context.DpsType})" : "")}");
+        ImGui.TextUnformatted($"Visited before: {(context.VisitedBefore ? "yes" : "no (first visit, zone lore hidden)")}");
+        ImGui.TextUnformatted($"Highest expansion reached: {ExpansionName(service.HighestExpansion)}");
+        ImGui.SameLine();
+        if (ImGui.SmallButton("Re-check from quests"))
+        {
+            service.RecheckExpansion();
+        }
+        ImGui.TextUnformatted($"Main scenario quests indexed: {PlayerLookup.MainScenarioQuestCount} (0 means the MSQ lookup failed)");
+        if (territory != 0)
+            ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(PlayerLookup.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
+        ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
+
+        ImGui.Separator();
+        var eligible = 0;
+        foreach (var tip in plugin.Repository.Tips)
+            if (service.Picker.IsEligible(tip, context))
+                eligible++;
+        ImGui.TextUnformatted($"Tips loaded: {plugin.Repository.Tips.Count}, eligible here: {eligible}, seen this round: {Config.SeenTipIds.Count}");
+
+        if (ImGui.Button("Force-show a tip (8 s)"))
+            service.ForceShow(TimeSpan.FromSeconds(8));
+        ImGui.SameLine();
+        if (ImGui.Button("Reset seen tips"))
+        {
+            Config.SeenTipIds.Clear();
+            Config.Save();
+        }
+
+        ImGui.TextWrapped($"Tip box showing: {(service.IsShowing ? "yes" : "no")}, last attempt: {service.LastShowResult}");
+        if (service.IsShowing)
+            ImGui.TextUnformatted($"On screen for {service.CurrentShownSeconds:0.0} s, counts as seen after {service.CurrentReadSeconds:0.0} s");
+        ImGui.TextWrapped($"Last tip taken down: {service.LastRetireResult}");
+        ImGui.TextUnformatted($"Game fade window visible: {(service.FadeAddonVisible ? "yes" : "no")}, tip opacity: {service.Alpha:0.00}");
+
+        ImGui.Separator();
+        ImGui.TextUnformatted("Login queue detection");
+        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, lobby stage: {LobbyLookup.UpdateStage()} (31 = login queue, then 1 -> 16 -> 1 while logging in)");
+        ImGui.TextUnformatted($"In login queue: {(service.QueueDialogVisible ? "yes" : "no")}");
+        ImGui.TextUnformatted($"\"Show tips in the login queue\" option: {(Config.ShowDuringLoginQueue ? "on" : "off (turn it on in General)")}");
     }
+
+    private static string ExpansionName(int index) => index switch
+    {
+        0 => "A Realm Reborn",
+        1 => "Heavensward",
+        2 => "Stormblood",
+        3 => "Shadowbringers",
+        4 => "Endwalker",
+        5 => "Dawntrail",
+        _ => $"expansion {index}",
+    };
 
     private void DrawEditorTab()
     {
