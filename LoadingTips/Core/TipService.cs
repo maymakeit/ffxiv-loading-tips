@@ -40,6 +40,9 @@ public sealed class TipService : IDisposable
     private double lingerEnd;
     private DateTime queueLeft;
     private bool sawLoggingIn;
+    // Tips taken down before they could be read, with how often; the second short showing counts as seen,
+    // so long tips don't pile up in the bag on fast teleports. Per session, not saved.
+    private readonly Dictionary<string, int> shortShowings = [];
 
     public TipService(Configuration config, TipRepository repository)
     {
@@ -99,6 +102,8 @@ public sealed class TipService : IDisposable
             pendingPick = false;
             ShowReason = "loading screen";
             FirstLoadAfterQueue = true;
+            // Restart the rotation timer, or an old queue tip would be swapped right as the load begins.
+            lastPickAttempt = now;
             destinationChanged = false;
             loadingIncludesDestination = false;
             loadingStarted = now;
@@ -107,6 +112,8 @@ public sealed class TipService : IDisposable
         }
         else if (loading && !wasLoading)
         {
+            // A tip still fading out from the previous load goes away now, not back to full opacity until the new pick.
+            Hide();
             pendingPick = true;
             FirstLoadAfterQueue = false;
             destinationChanged = false;
@@ -271,10 +278,21 @@ public sealed class TipService : IDisposable
         if (shown >= needed)
         {
             Picker.MarkSeen(CurrentTip);
+            shortShowings.Remove(CurrentTip.Id);
             LastRetireResult = $"{CurrentTip.Id}: seen ({shown:0.0} s)";
+            return;
+        }
+
+        var count = shortShowings.GetValueOrDefault(CurrentTip.Id) + 1;
+        if (count >= 2)
+        {
+            Picker.MarkSeen(CurrentTip);
+            shortShowings.Remove(CurrentTip.Id);
+            LastRetireResult = $"{CurrentTip.Id}: only {shown:0.0} s of {needed:0.0} s, but the second short showing, so seen";
         }
         else
         {
+            shortShowings[CurrentTip.Id] = count;
             LastRetireResult = $"{CurrentTip.Id}: only {shown:0.0} s of {needed:0.0} s, kept for later";
         }
     }
@@ -286,9 +304,14 @@ public sealed class TipService : IDisposable
         return Math.Clamp(words / 4.0, 2.0, 6.0);
     }
 
-    /// <summary>Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.</summary>
+    /// <summary>
+    /// Rotate a shown tip on the configured timer, but never before it had time to be read;
+    /// after a failed pick, retry every few seconds, not every frame.
+    /// </summary>
     private TimeSpan RotateWait(int configuredSeconds) =>
-        IsShowing ? TimeSpan.FromSeconds(Math.Max(5, configuredSeconds)) : TimeSpan.FromSeconds(5);
+        IsShowing
+            ? TimeSpan.FromSeconds(Math.Max(Math.Max(5, configuredSeconds), ReadSeconds(CurrentText)))
+            : TimeSpan.FromSeconds(5);
 
     private void Hide()
     {
