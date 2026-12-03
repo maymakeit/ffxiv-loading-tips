@@ -3,6 +3,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
+using LoadingTips.Core;
 
 namespace LoadingTips.Windows;
 
@@ -86,6 +87,26 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.ShowHumor = humor;
             Config.Save();
         }
+
+        ImGui.Spacing();
+        ImGui.TextUnformatted("Extra places");
+
+        var queue = Config.ShowDuringLoginQueue;
+        if (ImGui.Checkbox("Show tips in the login queue (\"The server is currently congested.\")", ref queue))
+        {
+            Config.ShowDuringLoginQueue = queue;
+            Config.Save();
+        }
+        if (Config.ShowDuringLoginQueue)
+        {
+            var seconds = Config.LoginQueueRotateSeconds;
+            ImGui.SetNextItemWidth(120);
+            if (ImGui.InputInt("Seconds per tip in the queue", ref seconds))
+            {
+                Config.LoginQueueRotateSeconds = Math.Clamp(seconds, 5, 300);
+                Config.Save();
+            }
+        }
     }
 
     private static string LanguageLabel(TipLanguage language) => language switch
@@ -98,13 +119,59 @@ public sealed class ConfigWindow : Window, IDisposable
 
     private void DrawDebugTab()
     {
-        ImGui.TextUnformatted($"Territory: {Plugin.ClientState.TerritoryType}");
-        ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}");
-        ImGui.TextUnformatted($"Tip language setting: {Config.Language}");
+        var service = plugin.TipService;
+        var context = service.BuildContext();
 
-        ImGui.Spacing();
-        ImGui.TextDisabled("Force-show, spoiler gate state and shuffle-bag view arrive in step 2.");
+        uint territory = Plugin.ClientState.TerritoryType;
+        ImGui.TextUnformatted($"Territory: {territory} ({TerritoryInfo.PlaceNameFor(territory) ?? "unknown"})");
+        ImGui.TextUnformatted($"Duty type: {context.Duty ?? "unknown"}");
+        ImGui.TextUnformatted($"Role: {context.Role ?? "unknown"}{(context.DpsType != null ? $" ({context.DpsType})" : "")}");
+        ImGui.TextUnformatted($"Visited before: {(context.VisitedBefore ? "yes" : "no (first visit, zone lore hidden)")}");
+        ImGui.TextUnformatted($"Highest expansion reached: {ExpansionName(Config.HighestExpansion)}");
+        ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
+
+        ImGui.Separator();
+        var eligible = 0;
+        foreach (var tip in plugin.Repository.Tips)
+            if (service.Picker.IsEligible(tip, context))
+                eligible++;
+        ImGui.TextUnformatted($"Tips loaded: {plugin.Repository.Tips.Count}, eligible here: {eligible}, seen this round: {Config.SeenTipIds.Count}");
+
+        if (ImGui.Button("Force-show a tip (8 s)"))
+            service.ForceShow(TimeSpan.FromSeconds(8));
+        ImGui.SameLine();
+        if (ImGui.Button("Reset seen tips"))
+        {
+            Config.SeenTipIds.Clear();
+            Config.Save();
+        }
+
+        if (service.CurrentTip != null)
+            ImGui.TextWrapped($"Last tip ({service.ShowReason}): {service.CurrentTip.Id}");
+
+        ImGui.Separator();
+        ImGui.TextUnformatted("Login queue detection");
+        var addon = Config.LoginQueueAddon;
+        ImGui.SetNextItemWidth(200);
+        if (ImGui.InputText("Queue dialog addon", ref addon, 64))
+        {
+            Config.LoginQueueAddon = addon.Trim();
+            Config.Save();
+        }
+        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, queue dialog visible: {service.QueueDialogVisible}");
+        ImGui.TextDisabled("If the queue isn't detected, check the dialog's addon name with /xldata ai and enter it above.");
     }
+
+    private static string ExpansionName(int index) => index switch
+    {
+        0 => "A Realm Reborn",
+        1 => "Heavensward",
+        2 => "Stormblood",
+        3 => "Shadowbringers",
+        4 => "Endwalker",
+        5 => "Dawntrail",
+        _ => $"expansion {index}",
+    };
 
     private void DrawEditorTab()
     {

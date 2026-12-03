@@ -1,5 +1,6 @@
-using Dalamud.Configuration;
 using System;
+using System.Collections.Generic;
+using Dalamud.Configuration;
 
 namespace LoadingTips;
 
@@ -22,6 +23,20 @@ public class Configuration : IPluginConfiguration
     public bool ShowPractical { get; set; } = true;
     public bool ShowLore { get; set; } = true;
     public bool ShowHumor { get; set; } = true;
+
+    /// <summary>Also show tips while waiting in the login queue ("The server is currently congested").</summary>
+    public bool ShowDuringLoginQueue { get; set; } = false;
+
+    /// <summary>Seconds before the login-queue tip rotates to the next one.</summary>
+    public int LoginQueueRotateSeconds { get; set; } = 20;
+
+    /// <summary>Addon that shows the login-queue message. Adjustable from the Debug tab while we confirm it.</summary>
+    public string LoginQueueAddon { get; set; } = "SelectOk";
+
+    // State, not settings.
+    public HashSet<string> SeenTipIds { get; set; } = [];
+    public HashSet<uint> VisitedTerritories { get; set; } = [];
+    public int HighestExpansion { get; set; }
 
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
 }

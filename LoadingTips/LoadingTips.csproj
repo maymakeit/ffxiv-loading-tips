@@ -5,4 +5,8 @@
     <PackageProjectUrl>https://github.com/maymakeit/ffxiv-loading-tips</PackageProjectUrl>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Tips\*.json" LogicalName="LoadingTips.Tips.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>
