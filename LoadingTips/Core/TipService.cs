@@ -119,7 +119,7 @@ public sealed class TipService : IDisposable
             // The game fades in from black after the loading screen; keep the tip up through it.
             lingering = true;
             loadingEnded = now;
-            lingerEnd = Math.Clamp(config.LingerSeconds, 0f, (float)MaxLingerSeconds);
+            lingerEnd = FadeOutSeconds;
         }
         wasLoading = loading;
         FadeAddonVisible = FadeAddons.Any(AddonLookup.IsVisible);

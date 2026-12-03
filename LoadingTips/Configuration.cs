@@ -33,9 +33,6 @@ public class Configuration : IPluginConfiguration
     /// <summary>Seconds before a tip on a long loading screen rotates to the next one.</summary>
     public int LoadingRotateSeconds { get; set; } = 12;
 
-    /// <summary>Seconds the tip stays up after a loading screen ends, while the game fades in from black.</summary>
-    public float LingerSeconds { get; set; } = 1.5f;
-
     // State, not settings.
     public HashSet<string> SeenTipIds { get; set; } = [];
 

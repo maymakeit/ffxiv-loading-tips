@@ -89,15 +89,6 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.Save();
         }
 
-        var linger = Config.LingerSeconds;
-        ImGui.SetNextItemWidth(200);
-        if (ImGui.SliderFloat("Keep the tip after loading (seconds)", ref linger, 0f, 5f, "%.1f"))
-        {
-            Config.LingerSeconds = linger;
-            Config.Save();
-        }
-        ImGui.TextDisabled("Covers the fade from black after a loading screen; the tip fades out at the end.");
-
         var loadingSeconds = Config.LoadingRotateSeconds;
         ImGui.SetNextItemWidth(120);
         if (ImGui.InputInt("Seconds per tip on long loading screens", ref loadingSeconds))
