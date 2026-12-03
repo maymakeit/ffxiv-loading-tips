@@ -171,7 +171,7 @@ public sealed class ConfigWindow : Window, IDisposable
 
         ImGui.Separator();
         ImGui.TextUnformatted("Login queue detection");
-        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, lobby stage: {LobbyLookup.UpdateStage()} (31 = login queue, 16 = logging in)");
+        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, lobby stage: {LobbyLookup.UpdateStage()} (31 = login queue, then 1 -> 16 -> 1 while logging in)");
         ImGui.TextUnformatted($"In login queue: {(service.QueueDialogVisible ? "yes" : "no")}");
         ImGui.TextUnformatted($"\"Show tips in the login queue\" option: {(Config.ShowDuringLoginQueue ? "on" : "off (turn it on in General)")}");
     }

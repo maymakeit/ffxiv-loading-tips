@@ -15,6 +15,8 @@ public sealed class TipService : IDisposable
     private const double MaxLingerSeconds = 5;
     // Upper bound for keeping the queue tip up between leaving the queue and the first loading screen.
     private static readonly TimeSpan MaxQueueHandoff = TimeSpan.FromSeconds(60);
+    // Before reaching the logging-in stage, stage 1 may also mean the queue was cancelled, so only hold it briefly.
+    private static readonly TimeSpan MaxIdleBeforeLogin = TimeSpan.FromSeconds(5);
     // Native windows the game may use for its fade from black; while one is up, the tip keeps lingering.
     private static readonly string[] FadeAddons = ["FadeMiddle", "FadeBack"];
 
@@ -34,6 +36,7 @@ public sealed class TipService : IDisposable
     private DateTime loadingEnded;
     private double lingerEnd;
     private DateTime queueLeft;
+    private bool sawLoggingIn;
 
     public TipService(Configuration config, TipRepository repository)
     {
@@ -144,12 +147,18 @@ public sealed class TipService : IDisposable
         var wasInQueue = QueueDialogVisible;
         QueueDialogVisible = !Plugin.ClientState.IsLoggedIn && LobbyLookup.InLoginQueue();
         if (wasInQueue && !QueueDialogVisible)
+        {
             queueLeft = now;
+            sawLoggingIn = false;
+        }
+        if (LobbyLookup.LoggingIn())
+            sawLoggingIn = true;
 
-        // Through the queue, the game logs in (lobby stage 16) before the first loading screen starts;
-        // keep the queue tip up across that gap.
-        if (IsShowing && ShowReason == "login queue" && !QueueDialogVisible && !Plugin.ClientState.IsLoggedIn
-            && LobbyLookup.LoggingIn() && now - queueLeft < MaxQueueHandoff)
+        // After the queue the lobby goes 31 -> 1 -> 16 -> 1 before the first loading screen starts;
+        // keep the queue tip up across that gap. Logged-in isn't checked: it can flip before the load begins.
+        if (IsShowing && ShowReason == "login queue" && !QueueDialogVisible
+            && now - queueLeft < MaxQueueHandoff
+            && (LobbyLookup.LoggingIn() || (LobbyLookup.Idle() && (sawLoggingIn || now - queueLeft < MaxIdleBeforeLogin))))
             return;
 
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
