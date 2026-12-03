@@ -1,6 +1,7 @@
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using LoadingTips.Core;
 
@@ -35,7 +36,7 @@ public sealed class TipOverlay : Window
     public override void PreDraw()
     {
         var viewport = ImGui.GetMainViewport();
-        var scale = ImGui.GetIO().FontGlobalScale;
+        var scale = ImGuiHelpers.GlobalScale;
         var width = float.Min(720f * scale, viewport.WorkSize.X * 0.6f);
         ImGui.SetNextWindowPos(
             viewport.WorkPos + new Vector2(viewport.WorkSize.X / 2f, viewport.WorkSize.Y * 0.82f),
@@ -71,7 +72,7 @@ public sealed class TipOverlay : Window
         var drawList = ImGui.GetWindowDrawList();
         var pos = ImGui.GetWindowPos();
         var size = ImGui.GetWindowSize();
-        var inset = 8f * ImGui.GetIO().FontGlobalScale;
+        var inset = 8f * ImGuiHelpers.GlobalScale;
         drawList.AddRectFilled(
             pos + new Vector2(inset, inset * 1.5f),
             pos + new Vector2(inset + 3f, size.Y - inset * 1.5f),

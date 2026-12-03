@@ -19,12 +19,6 @@ public static class TerritoryLookup
         return string.IsNullOrEmpty(name) ? null : name;
     }
 
-    public static int ExpansionFor(uint territoryId)
-    {
-        var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
-        return sheet.TryGetRow(territoryId, out var territory) ? (int)territory.ExVersion.RowId : 0;
-    }
-
     public static string? DutyFor(uint territoryId)
     {
         var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
@@ -39,6 +33,7 @@ public static class TerritoryLookup
             4 => "trial",
             5 => "raid",
             6 => "pvp",
+            28 => "raid", // Ultimate raids
             26 or 29 => "field",
             _ => null,
         };

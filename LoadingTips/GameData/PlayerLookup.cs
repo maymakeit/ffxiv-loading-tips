@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Dalamud.Game;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 
@@ -30,24 +31,53 @@ public static class PlayerLookup
         };
     }
 
+    private static List<(uint Id, int Expansion)>? mainScenarioQuests;
+
+    /// <summary>Number of main scenario quests found in the Quest sheet (shown in Debug; 0 means the lookup failed).</summary>
+    public static int MainScenarioQuestCount => MainScenarioQuests().Count;
+
     /// <summary>
-    /// Highest expansion with at least one completed quest. Finishing any quest from an expansion
-    /// (story or side) means its zones and story are unlocked for this character.
+    /// Highest expansion with a completed main scenario quest. Only MSQ counts: seasonal event and
+    /// other side quests are tagged with the current expansion and are open to early characters.
     /// </summary>
     public static int HighestExpansionFromQuests()
     {
         if (!Plugin.ClientState.IsLoggedIn)
             return 0;
-        var best = 0;
-        foreach (var quest in Plugin.DataManager.GetExcelSheet<Quest>())
+        // Sorted newest expansion first, so the first completed quest decides.
+        foreach (var (id, expansion) in MainScenarioQuests())
         {
-            var expansion = (int)quest.Expansion.RowId;
-            if (expansion <= best || quest.RowId < 0x10000)
-                continue;
-            if (QuestManager.IsQuestComplete(quest.RowId))
-                best = expansion;
+            if (QuestManager.IsQuestComplete(id))
+                return expansion;
         }
-        return best;
+        return 0;
+    }
+
+    private static List<(uint Id, int Expansion)> MainScenarioQuests()
+    {
+        if (mainScenarioQuests != null)
+            return mainScenarioQuests;
+
+        // Section names are read in English so the check works with any client language.
+        var sections = Plugin.DataManager.GetExcelSheet<JournalSection>(ClientLanguage.English);
+        var genres = Plugin.DataManager.GetExcelSheet<JournalGenre>(ClientLanguage.English);
+        var msqSections = sections
+            .Where(s => s.Name.ExtractText().StartsWith("Main Scenario", StringComparison.OrdinalIgnoreCase))
+            .Select(s => s.RowId)
+            .ToHashSet();
+        var msqGenres = genres
+            .Where(g => g.JournalCategory.ValueNullable is { } category && msqSections.Contains(category.JournalSection.RowId))
+            .Select(g => g.RowId)
+            .ToHashSet();
+
+        mainScenarioQuests = Plugin.DataManager.GetExcelSheet<Quest>()
+            .Where(q => q.RowId >= 0x10000 && msqGenres.Contains(q.JournalGenre.RowId))
+            .Select(q => (q.RowId, (int)q.Expansion.RowId))
+            .OrderByDescending(q => q.Item2)
+            .ToList();
+        if (mainScenarioQuests.Count == 0)
+            Plugin.Log.Warning("No main scenario quests found; the spoiler gate will treat every character as ARR.");
+        return mainScenarioQuests;
     }
 
     /// <summary>True when the character has attuned to an aetheryte in this territory, so they've been there before.</summary>

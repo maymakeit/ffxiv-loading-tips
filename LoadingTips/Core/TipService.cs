@@ -96,7 +96,9 @@ public sealed class TipService : IDisposable
         QueueDialogVisible = !Plugin.ClientState.IsLoggedIn && IsAddonVisible(config.LoginQueueAddon);
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
         {
-            if (!IsShowing || now - queueTipShownAt > TimeSpan.FromSeconds(Math.Max(5, config.LoginQueueRotateSeconds)))
+            // Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.
+            var wait = IsShowing ? TimeSpan.FromSeconds(Math.Max(5, config.LoginQueueRotateSeconds)) : TimeSpan.FromSeconds(5);
+            if (now - queueTipShownAt > wait)
             {
                 Show(BuildContext(includeDestination: false), "login queue");
                 queueTipShownAt = now;
@@ -119,25 +121,27 @@ public sealed class TipService : IDisposable
         }
 
         uint territory = Plugin.ClientState.TerritoryType;
-        if (territory == 0 || territory == lastTerritory)
+        var contentId = Plugin.PlayerState.ContentId;
+        // Right after login the character id can still be 0; wait for it so history isn't saved under a shared key.
+        if (territory == 0 || territory == lastTerritory || contentId == 0)
             return;
 
         lastTerritory = territory;
         destinationChanged = true;
 
-        var visited = VisitedForCurrentCharacter();
+        var visited = VisitedFor(contentId);
         // Visited before: our own history, or an attuned aetheryte in that zone (covers zones visited before installing).
         lastTerritoryVisitedBefore = visited.Contains(territory) || PlayerLookup.HasAttunedAetheryteIn(territory);
         if (visited.Add(territory))
             config.Save();
 
-        highestExpansion = Math.Max(highestExpansion,
-            Math.Max(TerritoryLookup.ExpansionFor(territory), PlayerLookup.HighestExpansionFromQuests()));
+        // Story progress comes from MSQ only: zones like PvP maps or Island Sanctuary are tagged with
+        // later expansions but are open to early characters, so the zone's own expansion doesn't count.
+        highestExpansion = Math.Max(highestExpansion, PlayerLookup.HighestExpansionFromQuests());
     }
 
-    private HashSet<uint> VisitedForCurrentCharacter()
+    private HashSet<uint> VisitedFor(ulong contentId)
     {
-        var contentId = Plugin.PlayerState.ContentId;
         if (!config.VisitedTerritoriesByCharacter.TryGetValue(contentId, out var set))
         {
             set = [];

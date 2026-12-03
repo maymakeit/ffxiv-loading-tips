@@ -9,6 +9,7 @@ public sealed class TipPicker
 {
     private readonly Random random = new();
     private readonly Configuration config;
+    private string? lastPickedId;
 
     public TipPicker(Configuration config) => this.config = config;
 
@@ -28,11 +29,13 @@ public sealed class TipPicker
             // Every eligible tip was shown once: start a new round for them.
             foreach (var t in eligible)
                 config.SeenTipIds.Remove(t.Id);
-            unseen = eligible;
+            // Don't open the new round with the tip that closed the last one.
+            unseen = eligible.Count > 1 ? eligible.Where(t => t.Id != lastPickedId).ToList() : eligible;
         }
         LastUnseenCount = unseen.Count;
 
         var tip = unseen[random.Next(unseen.Count)];
+        lastPickedId = tip.Id;
         config.SeenTipIds.Add(tip.Id);
         config.Save();
         return tip;
@@ -68,7 +71,7 @@ public sealed class TipPicker
                 return "duty";
         }
 
-        // Spoiler gate: reaching an expansion's zones means its story is unlocked.
+        // Spoiler gate: the character's MSQ progress decides which expansions are unlocked.
         if (tip.ExpansionIndex > context.HighestExpansion)
             return "expansion locked";
 

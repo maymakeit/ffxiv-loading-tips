@@ -136,6 +136,7 @@ public sealed class ConfigWindow : Window, IDisposable
         {
             service.RecheckExpansion();
         }
+        ImGui.TextUnformatted($"Main scenario quests indexed: {PlayerLookup.MainScenarioQuestCount} (0 means the MSQ lookup failed)");
         if (territory != 0)
             ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(PlayerLookup.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
         ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
