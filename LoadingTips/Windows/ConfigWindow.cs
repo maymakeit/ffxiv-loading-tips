@@ -128,6 +128,13 @@ public sealed class ConfigWindow : Window, IDisposable
         ImGui.TextUnformatted($"Role: {context.Role ?? "unknown"}{(context.DpsType != null ? $" ({context.DpsType})" : "")}");
         ImGui.TextUnformatted($"Visited before: {(context.VisitedBefore ? "yes" : "no (first visit, zone lore hidden)")}");
         ImGui.TextUnformatted($"Highest expansion reached: {ExpansionName(Config.HighestExpansion)}");
+        ImGui.SameLine();
+        if (ImGui.SmallButton("Re-check from quests"))
+        {
+            Config.HighestExpansion = Math.Max(Config.HighestExpansion, TerritoryInfo.HighestExpansionFromQuests());
+            Config.Save();
+        }
+        ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(TerritoryInfo.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
         ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
 
         ImGui.Separator();

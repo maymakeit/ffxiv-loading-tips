@@ -120,10 +120,11 @@ public sealed class TipService : IDisposable
 
         lastTerritory = territory;
         destinationChanged = true;
-        lastTerritoryVisitedBefore = config.VisitedTerritories.Contains(territory);
+        // Visited before: our own history, or an attuned aetheryte in that zone (covers zones visited before installing).
+        lastTerritoryVisitedBefore = config.VisitedTerritories.Contains(territory) || TerritoryInfo.HasAttunedAetheryteIn(territory);
 
         var changed = config.VisitedTerritories.Add(territory);
-        var expansion = TerritoryInfo.ExpansionFor(territory);
+        var expansion = Math.Max(TerritoryInfo.ExpansionFor(territory), TerritoryInfo.HighestExpansionFromQuests());
         if (expansion > config.HighestExpansion)
         {
             config.HighestExpansion = expansion;

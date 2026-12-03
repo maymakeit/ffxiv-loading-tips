@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System;
+using System.Linq;
 using Dalamud.Game;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 
 namespace LoadingTips.Core;
@@ -65,6 +68,40 @@ public static class TerritoryInfo
     {
         var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
         return sheet.TryGetRow(territoryId, out var territory) ? (int)territory.ExVersion.RowId : 0;
+    }
+
+    /// <summary>
+    /// Highest expansion with at least one completed quest. Finishing any quest from an expansion
+    /// (story or side) means its zones and story are unlocked for this character.
+    /// </summary>
+    public static int HighestExpansionFromQuests()
+    {
+        if (!Plugin.ClientState.IsLoggedIn)
+            return 0;
+        var best = 0;
+        foreach (var quest in Plugin.DataManager.GetExcelSheet<Quest>())
+        {
+            var expansion = (int)quest.Expansion.RowId;
+            if (expansion <= best || quest.RowId < 0x10000)
+                continue;
+            if (QuestManager.IsQuestComplete(quest.RowId))
+                best = expansion;
+        }
+        return best;
+    }
+
+    /// <summary>True when the character has attuned to an aetheryte in this territory, so they've been there before.</summary>
+    public static bool HasAttunedAetheryteIn(uint territoryId)
+    {
+        try
+        {
+            return Plugin.AetheryteList.Any(a => a.TerritoryId == territoryId);
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.Warning(e, "Could not read the aetheryte list");
+            return false;
+        }
     }
 
     public static string? DutyFor(uint territoryId)
