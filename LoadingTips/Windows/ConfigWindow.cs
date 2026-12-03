@@ -4,6 +4,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using LoadingTips.Core;
+using LoadingTips.GameData;
 
 namespace LoadingTips.Windows;
 
@@ -122,8 +123,10 @@ public sealed class ConfigWindow : Window, IDisposable
         var service = plugin.TipService;
         var context = service.BuildContext();
 
-        uint territory = Plugin.ClientState.TerritoryType;
-        ImGui.TextUnformatted($"Territory: {territory} ({TerritoryInfo.PlaceNameFor(territory) ?? "unknown"})");
+        uint territory = Plugin.ClientState.IsLoggedIn ? Plugin.ClientState.TerritoryType : 0u;
+        ImGui.TextUnformatted(territory == 0
+            ? "Territory: none (not logged in)"
+            : $"Territory: {territory} ({TerritoryLookup.PlaceNameFor(territory) ?? "unknown"})");
         ImGui.TextUnformatted($"Duty type: {context.Duty ?? "unknown"}");
         ImGui.TextUnformatted($"Role: {context.Role ?? "unknown"}{(context.DpsType != null ? $" ({context.DpsType})" : "")}");
         ImGui.TextUnformatted($"Visited before: {(context.VisitedBefore ? "yes" : "no (first visit, zone lore hidden)")}");
@@ -131,10 +134,11 @@ public sealed class ConfigWindow : Window, IDisposable
         ImGui.SameLine();
         if (ImGui.SmallButton("Re-check from quests"))
         {
-            Config.HighestExpansion = Math.Max(Config.HighestExpansion, TerritoryInfo.HighestExpansionFromQuests());
+            Config.HighestExpansion = Math.Max(Config.HighestExpansion, PlayerLookup.HighestExpansionFromQuests());
             Config.Save();
         }
-        ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(TerritoryInfo.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
+        if (territory != 0)
+            ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(PlayerLookup.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
         ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
 
         ImGui.Separator();
@@ -153,8 +157,7 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.Save();
         }
 
-        if (service.CurrentTip != null)
-            ImGui.TextWrapped($"Last tip ({service.ShowReason}): {service.CurrentTip.Id}");
+        ImGui.TextWrapped($"Tip box showing: {(service.IsShowing ? "yes" : "no")}, last attempt: {service.LastShowResult}");
 
         ImGui.Separator();
         ImGui.TextUnformatted("Login queue detection");
@@ -166,6 +169,7 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.Save();
         }
         ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, queue dialog visible: {service.QueueDialogVisible}");
+        ImGui.TextUnformatted($"\"Show tips in the login queue\" option: {(Config.ShowDuringLoginQueue ? "on" : "off (turn it on in General)")}");
         ImGui.TextDisabled("If the queue isn't detected, check the dialog's addon name with /xldata ai and enter it above.");
     }
 

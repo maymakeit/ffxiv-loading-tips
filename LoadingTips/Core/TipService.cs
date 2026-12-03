@@ -1,6 +1,7 @@
 using System;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
+using LoadingTips.GameData;
 
 namespace LoadingTips.Core;
 
@@ -38,24 +39,10 @@ public sealed class TipService : IDisposable
 
     public void Dispose() => Plugin.Framework.Update -= OnUpdate;
 
-    public TipContext BuildContext(bool includeDestination = true)
-    {
-        var (role, dpsType) = TerritoryInfo.RoleFor(Plugin.ObjectTable.LocalPlayer?.ClassJob.RowId ?? 0);
-        if (!includeDestination || lastTerritory == 0)
-        {
-            return new TipContext { Role = role, DpsType = dpsType, HighestExpansion = config.HighestExpansion };
-        }
-        return new TipContext
-        {
-            Role = role,
-            DpsType = dpsType,
-            TerritoryId = lastTerritory,
-            PlaceName = TerritoryInfo.PlaceNameFor(lastTerritory),
-            Duty = TerritoryInfo.DutyFor(lastTerritory),
-            VisitedBefore = lastTerritoryVisitedBefore,
-            HighestExpansion = config.HighestExpansion,
-        };
-    }
+    public TipContext BuildContext(bool includeDestination = true) =>
+        includeDestination && lastTerritory != 0
+            ? TipContextFactory.ForDestination(lastTerritory, lastTerritoryVisitedBefore, config.HighestExpansion)
+            : TipContextFactory.ForPlayer(config.HighestExpansion);
 
     /// <summary>Shows a tip for a few seconds outside a loading screen, for testing.</summary>
     public void ForceShow(TimeSpan duration)
@@ -114,6 +101,14 @@ public sealed class TipService : IDisposable
 
     private void TrackTerritory()
     {
+        if (!Plugin.ClientState.IsLoggedIn)
+        {
+            // Title screen or character select: forget the last zone so nothing stale leaks into the context.
+            lastTerritory = 0;
+            lastTerritoryVisitedBefore = false;
+            return;
+        }
+
         uint territory = Plugin.ClientState.TerritoryType;
         if (territory == 0 || territory == lastTerritory)
             return;
@@ -121,10 +116,10 @@ public sealed class TipService : IDisposable
         lastTerritory = territory;
         destinationChanged = true;
         // Visited before: our own history, or an attuned aetheryte in that zone (covers zones visited before installing).
-        lastTerritoryVisitedBefore = config.VisitedTerritories.Contains(territory) || TerritoryInfo.HasAttunedAetheryteIn(territory);
+        lastTerritoryVisitedBefore = config.VisitedTerritories.Contains(territory) || PlayerLookup.HasAttunedAetheryteIn(territory);
 
         var changed = config.VisitedTerritories.Add(territory);
-        var expansion = Math.Max(TerritoryInfo.ExpansionFor(territory), TerritoryInfo.HighestExpansionFromQuests());
+        var expansion = Math.Max(TerritoryLookup.ExpansionFor(territory), PlayerLookup.HighestExpansionFromQuests());
         if (expansion > config.HighestExpansion)
         {
             config.HighestExpansion = expansion;
@@ -134,11 +129,17 @@ public sealed class TipService : IDisposable
             config.Save();
     }
 
+    public string LastShowResult { get; private set; } = "none yet";
+
     private bool Show(TipContext context, string reason)
     {
         var tip = Picker.Pick(repository.Tips, context);
         if (tip == null)
+        {
+            LastShowResult = $"{reason}: no eligible tip";
             return false;
+        }
+        LastShowResult = $"{reason}: {tip.Id}";
         CurrentTip = tip;
         CurrentText = repository.TextFor(tip, config.Language);
         ShowReason = reason;
