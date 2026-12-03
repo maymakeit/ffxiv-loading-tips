@@ -39,7 +39,7 @@ public sealed class TipOverlay : Window
         var scale = ImGuiHelpers.GlobalScale;
         var width = float.Min(720f * scale, viewport.WorkSize.X * 0.6f);
         ImGui.SetNextWindowPos(
-            viewport.WorkPos + new Vector2(viewport.WorkSize.X / 2f, viewport.WorkSize.Y * BottomFor(service.ShowReason)),
+            viewport.WorkPos + new Vector2(viewport.WorkSize.X / 2f, viewport.WorkSize.Y * BottomFor(service)),
             ImGuiCond.Always,
             new Vector2(0.5f, 1f));
         ImGui.SetNextWindowSizeConstraints(new Vector2(width, 0), new Vector2(width, float.MaxValue));
@@ -91,7 +91,9 @@ public sealed class TipOverlay : Window
     }
 
     // In the login queue, sit lower so the box clears the queue dialog and anything drawn under it.
-    private static float BottomFor(string reason) => reason == "login queue" ? 0.95f : 0.82f;
+    // The queue position also holds for the first loading screen after the queue, so the box doesn't jump.
+    private static float BottomFor(TipService service) =>
+        service.ShowReason == "login queue" || service.FirstLoadAfterQueue ? 0.95f : 0.82f;
 
     private static Vector4 AccentFor(string? kind) => kind switch
     {

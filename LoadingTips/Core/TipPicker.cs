@@ -4,7 +4,10 @@ using System.Linq;
 
 namespace LoadingTips.Core;
 
-/// <summary>Filters tips for a context and draws them shuffle-bag style: no repeats until every eligible tip was shown.</summary>
+/// <summary>
+/// Filters tips for a context and draws them shuffle-bag style: no repeats until every eligible tip was seen.
+/// Picking doesn't mark a tip seen; the caller does that with <see cref="MarkSeen"/> once it was on screen long enough to read.
+/// </summary>
 public sealed class TipPicker
 {
     private readonly Random random = new();
@@ -16,7 +19,8 @@ public sealed class TipPicker
     public int LastEligibleCount { get; private set; }
     public int LastUnseenCount { get; private set; }
 
-    public Tip? Pick(IEnumerable<Tip> tips, TipContext context)
+    /// <param name="excludeId">The tip on screen now, so a rotation doesn't draw it again.</param>
+    public Tip? Pick(IEnumerable<Tip> tips, TipContext context, string? excludeId = null)
     {
         var eligible = tips.Where(t => IsEligible(t, context)).ToList();
         LastEligibleCount = eligible.Count;
@@ -32,13 +36,19 @@ public sealed class TipPicker
             // Don't open the new round with the tip that closed the last one.
             unseen = eligible.Count > 1 ? eligible.Where(t => t.Id != lastPickedId).ToList() : eligible;
         }
+        if (excludeId != null && unseen.Count > 1)
+            unseen = unseen.Where(t => t.Id != excludeId).ToList();
         LastUnseenCount = unseen.Count;
 
         var tip = unseen[random.Next(unseen.Count)];
         lastPickedId = tip.Id;
-        config.SeenTipIds.Add(tip.Id);
-        config.Save();
         return tip;
+    }
+
+    public void MarkSeen(Tip tip)
+    {
+        if (config.SeenTipIds.Add(tip.Id))
+            config.Save();
     }
 
     public bool IsEligible(Tip tip, TipContext context) => Reason(tip, context) == null;

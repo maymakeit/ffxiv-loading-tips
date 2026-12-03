@@ -98,6 +98,15 @@ public sealed class ConfigWindow : Window, IDisposable
         }
         ImGui.TextDisabled("Covers the fade from black after a loading screen; the tip fades out at the end.");
 
+        var loadingSeconds = Config.LoadingRotateSeconds;
+        ImGui.SetNextItemWidth(120);
+        if (ImGui.InputInt("Seconds per tip on long loading screens", ref loadingSeconds))
+        {
+            Config.LoadingRotateSeconds = Math.Clamp(loadingSeconds, 5, 120);
+            Config.Save();
+        }
+        ImGui.TextDisabled("A tip only counts as seen once it was up long enough to read; shorter ones come back later.");
+
         ImGui.Spacing();
         ImGui.TextUnformatted("Extra places");
 
@@ -167,6 +176,9 @@ public sealed class ConfigWindow : Window, IDisposable
         }
 
         ImGui.TextWrapped($"Tip box showing: {(service.IsShowing ? "yes" : "no")}, last attempt: {service.LastShowResult}");
+        if (service.IsShowing)
+            ImGui.TextUnformatted($"On screen for {service.CurrentShownSeconds:0.0} s, counts as seen after {service.CurrentReadSeconds:0.0} s");
+        ImGui.TextWrapped($"Last tip taken down: {service.LastRetireResult}");
         ImGui.TextUnformatted($"Game fade window visible: {(service.FadeAddonVisible ? "yes" : "no")}, tip opacity: {service.Alpha:0.00}");
 
         ImGui.Separator();

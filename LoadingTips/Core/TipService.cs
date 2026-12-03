@@ -29,7 +29,10 @@ public sealed class TipService : IDisposable
     private uint lastTerritory;
     private bool lastTerritoryVisitedBefore;
     private bool destinationChanged;
-    private DateTime queueTipShownAt;
+    // Last time a tip was picked (or a pick failed); drives rotation and retries.
+    private DateTime lastPickAttempt;
+    private DateTime tipShownAt;
+    private bool loadingIncludesDestination;
     private DateTime forcedUntil;
     private int highestExpansion;
     private bool lingering;
@@ -52,6 +55,13 @@ public sealed class TipService : IDisposable
     public bool IsShowing { get; private set; }
     public bool QueueDialogVisible { get; private set; }
     public string ShowReason { get; private set; } = "";
+
+    /// <summary>True from the first loading screen after the login queue until it fades out; the box keeps the queue position.</summary>
+    public bool FirstLoadAfterQueue { get; private set; }
+
+    public double CurrentShownSeconds => IsShowing ? (DateTime.UtcNow - tipShownAt).TotalSeconds : 0;
+    public double CurrentReadSeconds => ReadSeconds(CurrentText);
+    public string LastRetireResult { get; private set; } = "none yet";
 
     /// <summary>Opacity for the overlay: 1 normally, dropping to 0 as the tip fades out after a loading screen.</summary>
     public float Alpha { get; private set; } = 1f;
@@ -88,12 +98,17 @@ public sealed class TipService : IDisposable
             // and treat it as a loading-screen tip so it fades out with the load.
             pendingPick = false;
             ShowReason = "loading screen";
+            FirstLoadAfterQueue = true;
+            destinationChanged = false;
+            loadingIncludesDestination = false;
+            loadingStarted = now;
             lingering = false;
             Alpha = 1f;
         }
         else if (loading && !wasLoading)
         {
             pendingPick = true;
+            FirstLoadAfterQueue = false;
             destinationChanged = false;
             loadingStarted = now;
             lingering = false;
@@ -127,7 +142,14 @@ public sealed class TipService : IDisposable
             if (pendingPick && (destinationChanged || now - loadingStarted > DestinationWait))
             {
                 pendingPick = false;
-                Show(BuildContext(destinationChanged), "loading screen");
+                loadingIncludesDestination = destinationChanged;
+                Show(BuildContext(loadingIncludesDestination), "loading screen");
+            }
+            else if (!pendingPick && now - lastPickAttempt > RotateWait(config.LoadingRotateSeconds))
+            {
+                // Long loading screen (treasure hunts, the first load after login): move on to the next tip.
+                loadingIncludesDestination |= destinationChanged;
+                Show(BuildContext(loadingIncludesDestination), "loading screen");
             }
             return;
         }
@@ -163,13 +185,8 @@ public sealed class TipService : IDisposable
 
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
         {
-            // Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.
-            var wait = IsShowing ? TimeSpan.FromSeconds(Math.Max(5, config.LoginQueueRotateSeconds)) : TimeSpan.FromSeconds(5);
-            if (now - queueTipShownAt > wait)
-            {
+            if (now - lastPickAttempt > RotateWait(config.LoginQueueRotateSeconds))
                 Show(BuildContext(includeDestination: false), "login queue");
-                queueTipShownAt = now;
-            }
             return;
         }
 
@@ -221,7 +238,11 @@ public sealed class TipService : IDisposable
 
     private bool Show(TipContext context, string reason)
     {
-        var tip = Picker.Pick(repository.Tips, context);
+        var now = DateTime.UtcNow;
+        lastPickAttempt = now;
+        Retire(now);
+
+        var tip = Picker.Pick(repository.Tips, context, IsShowing ? CurrentTip?.Id : null);
         if (tip == null)
         {
             LastShowResult = $"{reason}: no eligible tip";
@@ -233,11 +254,46 @@ public sealed class TipService : IDisposable
         CurrentText = repository.TextFor(tip, config.Language);
         ShowReason = reason;
         IsShowing = true;
+        tipShownAt = now;
         return true;
     }
 
+    /// <summary>
+    /// Called when the tip on screen is replaced or hidden. It only counts as seen if it was up long enough to read;
+    /// otherwise it stays in the shuffle bag and comes back later.
+    /// </summary>
+    private void Retire(DateTime now)
+    {
+        if (!IsShowing || CurrentTip == null || ShowReason == "forced")
+            return;
+        var shown = (now - tipShownAt).TotalSeconds;
+        var needed = ReadSeconds(CurrentText);
+        if (shown >= needed)
+        {
+            Picker.MarkSeen(CurrentTip);
+            LastRetireResult = $"{CurrentTip.Id}: seen ({shown:0.0} s)";
+        }
+        else
+        {
+            LastRetireResult = $"{CurrentTip.Id}: only {shown:0.0} s of {needed:0.0} s, kept for later";
+        }
+    }
+
+    /// <summary>Time to read a tip: about four words a second, between 2 and 6 seconds.</summary>
+    private static double ReadSeconds(string? text)
+    {
+        var words = string.IsNullOrEmpty(text) ? 0 : text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+        return Math.Clamp(words / 4.0, 2.0, 6.0);
+    }
+
+    /// <summary>Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.</summary>
+    private TimeSpan RotateWait(int configuredSeconds) =>
+        IsShowing ? TimeSpan.FromSeconds(Math.Max(5, configuredSeconds)) : TimeSpan.FromSeconds(5);
+
     private void Hide()
     {
+        Retire(DateTime.UtcNow);
+        FirstLoadAfterQueue = false;
         IsShowing = false;
         pendingPick = false;
         lingering = false;
