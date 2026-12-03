@@ -35,8 +35,9 @@ public class Configuration : IPluginConfiguration
 
     // State, not settings.
     public HashSet<string> SeenTipIds { get; set; } = [];
-    public HashSet<uint> VisitedTerritories { get; set; } = [];
-    public int HighestExpansion { get; set; }
+
+    /// <summary>Territories each character has loaded into, keyed by content id, so alts don't share a main's history.</summary>
+    public Dictionary<ulong, HashSet<uint>> VisitedTerritoriesByCharacter { get; set; } = [];
 
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
@@ -28,8 +27,13 @@ public sealed class TipRepository
         foreach (var lang in new[] { "hu" })
         {
             var pack = ReadPack(lang);
-            if (pack != null)
-                translations[lang] = pack.Tips.Where(t => t.Text.Length > 0).ToDictionary(t => t.Id, t => t.Text);
+            if (pack == null)
+                continue;
+            // TryAdd: a duplicate id in a translation must not stop the plugin from loading.
+            var map = new Dictionary<string, string>();
+            foreach (var t in pack.Tips.Where(t => t.Text.Length > 0))
+                map.TryAdd(t.Id, t.Text);
+            translations[lang] = map;
         }
         Plugin.Log.Info($"Loaded {Tips.Count} tips, translations: {string.Join(", ", translations.Keys)}");
     }

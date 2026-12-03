@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using LoadingTips.GameData;
@@ -21,6 +22,7 @@ public sealed class TipService : IDisposable
     private bool destinationChanged;
     private DateTime queueTipShownAt;
     private DateTime forcedUntil;
+    private int highestExpansion;
 
     public TipService(Configuration config, TipRepository repository)
     {
@@ -37,12 +39,17 @@ public sealed class TipService : IDisposable
     public bool QueueDialogVisible { get; private set; }
     public string ShowReason { get; private set; } = "";
 
+    /// <summary>Highest expansion this character has reached (0 = ARR). Recomputed per login, never shared across characters.</summary>
+    public int HighestExpansion => highestExpansion;
+
+    public void RecheckExpansion() => highestExpansion = Math.Max(highestExpansion, PlayerLookup.HighestExpansionFromQuests());
+
     public void Dispose() => Plugin.Framework.Update -= OnUpdate;
 
     public TipContext BuildContext(bool includeDestination = true) =>
         includeDestination && lastTerritory != 0
-            ? TipContextFactory.ForDestination(lastTerritory, lastTerritoryVisitedBefore, config.HighestExpansion)
-            : TipContextFactory.ForPlayer(config.HighestExpansion);
+            ? TipContextFactory.ForDestination(lastTerritory, lastTerritoryVisitedBefore, highestExpansion)
+            : TipContextFactory.ForPlayer(highestExpansion);
 
     /// <summary>Shows a tip for a few seconds outside a loading screen, for testing.</summary>
     public void ForceShow(TimeSpan duration)
@@ -53,8 +60,18 @@ public sealed class TipService : IDisposable
 
     private void OnUpdate(IFramework framework)
     {
-        TrackTerritory();
         var now = DateTime.UtcNow;
+        var loading = Plugin.Condition[ConditionFlag.BetweenAreas] || Plugin.Condition[ConditionFlag.BetweenAreas51];
+        if (loading && !wasLoading)
+        {
+            pendingPick = true;
+            destinationChanged = false;
+            loadingStarted = now;
+        }
+        wasLoading = loading;
+
+        // After the edge check, so a zone change in the same frame as the load start still counts as the destination.
+        TrackTerritory();
 
         if (!config.Enabled)
         {
@@ -64,15 +81,6 @@ public sealed class TipService : IDisposable
 
         if (now < forcedUntil)
             return;
-
-        var loading = Plugin.Condition[ConditionFlag.BetweenAreas] || Plugin.Condition[ConditionFlag.BetweenAreas51];
-        if (loading && !wasLoading)
-        {
-            pendingPick = true;
-            destinationChanged = false;
-            loadingStarted = now;
-        }
-        wasLoading = loading;
 
         if (loading)
         {
@@ -103,9 +111,10 @@ public sealed class TipService : IDisposable
     {
         if (!Plugin.ClientState.IsLoggedIn)
         {
-            // Title screen or character select: forget the last zone so nothing stale leaks into the context.
+            // Title screen or character select: forget the last character's zone and progress.
             lastTerritory = 0;
             lastTerritoryVisitedBefore = false;
+            highestExpansion = 0;
             return;
         }
 
@@ -115,18 +124,26 @@ public sealed class TipService : IDisposable
 
         lastTerritory = territory;
         destinationChanged = true;
-        // Visited before: our own history, or an attuned aetheryte in that zone (covers zones visited before installing).
-        lastTerritoryVisitedBefore = config.VisitedTerritories.Contains(territory) || PlayerLookup.HasAttunedAetheryteIn(territory);
 
-        var changed = config.VisitedTerritories.Add(territory);
-        var expansion = Math.Max(TerritoryLookup.ExpansionFor(territory), PlayerLookup.HighestExpansionFromQuests());
-        if (expansion > config.HighestExpansion)
-        {
-            config.HighestExpansion = expansion;
-            changed = true;
-        }
-        if (changed)
+        var visited = VisitedForCurrentCharacter();
+        // Visited before: our own history, or an attuned aetheryte in that zone (covers zones visited before installing).
+        lastTerritoryVisitedBefore = visited.Contains(territory) || PlayerLookup.HasAttunedAetheryteIn(territory);
+        if (visited.Add(territory))
             config.Save();
+
+        highestExpansion = Math.Max(highestExpansion,
+            Math.Max(TerritoryLookup.ExpansionFor(territory), PlayerLookup.HighestExpansionFromQuests()));
+    }
+
+    private HashSet<uint> VisitedForCurrentCharacter()
+    {
+        var contentId = Plugin.ClientState.LocalContentId;
+        if (!config.VisitedTerritoriesByCharacter.TryGetValue(contentId, out var set))
+        {
+            set = [];
+            config.VisitedTerritoriesByCharacter[contentId] = set;
+        }
+        return set;
     }
 
     public string LastShowResult { get; private set; } = "none yet";
