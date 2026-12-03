@@ -33,6 +33,15 @@ public class Configuration : IPluginConfiguration
     /// <summary>Addon that shows the login-queue message. Adjustable from the Debug tab while we confirm it.</summary>
     public string LoginQueueAddon { get; set; } = "SelectOk";
 
+    /// <summary>
+    /// Comma-separated phrases; the queue dialog only counts when its text contains one of them.
+    /// The addon is a generic OK dialog, so without this any title-screen notice would show tips.
+    /// </summary>
+    public string LoginQueueText { get; set; } = "congested";
+
+    /// <summary>Seconds the tip stays up after a loading screen ends, while the game fades in from black.</summary>
+    public float LingerSeconds { get; set; } = 1.5f;
+
     // State, not settings.
     public HashSet<string> SeenTipIds { get; set; } = [];
 

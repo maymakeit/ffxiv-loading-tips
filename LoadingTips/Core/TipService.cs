@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using LoadingTips.GameData;
@@ -10,6 +11,10 @@ namespace LoadingTips.Core;
 public sealed class TipService : IDisposable
 {
     private static readonly TimeSpan DestinationWait = TimeSpan.FromMilliseconds(400);
+    private const double FadeOutSeconds = 0.5;
+    private const double MaxLingerSeconds = 5;
+    // Native windows the game may use for its fade from black; while one is up, the tip keeps lingering.
+    private static readonly string[] FadeAddons = ["FadeMiddle", "FadeBack"];
 
     private readonly Configuration config;
     private readonly TipRepository repository;
@@ -23,6 +28,9 @@ public sealed class TipService : IDisposable
     private DateTime queueTipShownAt;
     private DateTime forcedUntil;
     private int highestExpansion;
+    private bool lingering;
+    private DateTime loadingEnded;
+    private double lingerEnd;
 
     public TipService(Configuration config, TipRepository repository)
     {
@@ -38,6 +46,15 @@ public sealed class TipService : IDisposable
     public bool IsShowing { get; private set; }
     public bool QueueDialogVisible { get; private set; }
     public string ShowReason { get; private set; } = "";
+
+    /// <summary>Opacity for the overlay: 1 normally, dropping to 0 as the tip fades out after a loading screen.</summary>
+    public float Alpha { get; private set; } = 1f;
+
+    /// <summary>Text of the queue addon when it's visible on the title screen (for Debug).</summary>
+    public string QueueDialogText { get; private set; } = "";
+
+    /// <summary>True while one of the game's fade windows is visible (for Debug).</summary>
+    public bool FadeAddonVisible { get; private set; }
 
     /// <summary>Highest expansion this character has reached (0 = ARR). Recomputed per login, never shared across characters.</summary>
     public int HighestExpansion => highestExpansion;
@@ -67,8 +84,18 @@ public sealed class TipService : IDisposable
             pendingPick = true;
             destinationChanged = false;
             loadingStarted = now;
+            lingering = false;
+            Alpha = 1f;
+        }
+        else if (!loading && wasLoading && IsShowing && ShowReason == "loading screen")
+        {
+            // The game fades in from black after the loading screen; keep the tip up through it.
+            lingering = true;
+            loadingEnded = now;
+            lingerEnd = Math.Clamp(config.LingerSeconds, 0f, (float)MaxLingerSeconds);
         }
         wasLoading = loading;
+        FadeAddonVisible = FadeAddons.Any(AddonText.IsVisible);
 
         // After the edge check, so a zone change in the same frame as the load start still counts as the destination.
         TrackTerritory();
@@ -93,7 +120,20 @@ public sealed class TipService : IDisposable
             return;
         }
 
-        QueueDialogVisible = !Plugin.ClientState.IsLoggedIn && IsAddonVisible(config.LoginQueueAddon);
+        if (lingering)
+        {
+            var elapsed = (now - loadingEnded).TotalSeconds;
+            if (FadeAddonVisible)
+                lingerEnd = Math.Min(MaxLingerSeconds, Math.Max(lingerEnd, elapsed + FadeOutSeconds));
+            if (elapsed < lingerEnd)
+            {
+                Alpha = (float)Math.Clamp((lingerEnd - elapsed) / FadeOutSeconds, 0, 1);
+                return;
+            }
+        }
+
+        QueueDialogText = Plugin.ClientState.IsLoggedIn ? "" : AddonText.Read(config.LoginQueueAddon);
+        QueueDialogVisible = QueueDialogText.Length > 0 && MatchesQueueText(QueueDialogText);
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
         {
             // Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.
@@ -162,6 +202,7 @@ public sealed class TipService : IDisposable
         }
         LastShowResult = $"{reason}: {tip.Id}";
         CurrentTip = tip;
+        Alpha = 1f;
         CurrentText = repository.TextFor(tip, config.Language);
         ShowReason = reason;
         IsShowing = true;
@@ -172,13 +213,14 @@ public sealed class TipService : IDisposable
     {
         IsShowing = false;
         pendingPick = false;
+        lingering = false;
+        Alpha = 1f;
     }
 
-    private static bool IsAddonVisible(string name)
+    private bool MatchesQueueText(string text)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            return false;
-        var addon = Plugin.GameGui.GetAddonByName(name);
-        return !addon.IsNull && addon.IsVisible;
+        // An empty phrase list means "any dialog from that addon counts".
+        var phrases = config.LoginQueueText.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return phrases.Length == 0 || phrases.Any(p => text.Contains(p, StringComparison.OrdinalIgnoreCase));
     }
 }

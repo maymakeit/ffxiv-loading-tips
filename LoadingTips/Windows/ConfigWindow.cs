@@ -89,6 +89,15 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.Save();
         }
 
+        var linger = Config.LingerSeconds;
+        ImGui.SetNextItemWidth(200);
+        if (ImGui.SliderFloat("Keep the tip after loading (seconds)", ref linger, 0f, 5f, "%.1f"))
+        {
+            Config.LingerSeconds = linger;
+            Config.Save();
+        }
+        ImGui.TextDisabled("Covers the fade from black after a loading screen; the tip fades out at the end.");
+
         ImGui.Spacing();
         ImGui.TextUnformatted("Extra places");
 
@@ -158,6 +167,7 @@ public sealed class ConfigWindow : Window, IDisposable
         }
 
         ImGui.TextWrapped($"Tip box showing: {(service.IsShowing ? "yes" : "no")}, last attempt: {service.LastShowResult}");
+        ImGui.TextUnformatted($"Game fade window visible: {(service.FadeAddonVisible ? "yes" : "no")}, tip opacity: {service.Alpha:0.00}");
 
         ImGui.Separator();
         ImGui.TextUnformatted("Login queue detection");
@@ -168,7 +178,15 @@ public sealed class ConfigWindow : Window, IDisposable
             Config.LoginQueueAddon = addon.Trim();
             Config.Save();
         }
-        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, queue dialog visible: {service.QueueDialogVisible}");
+        var phrases = Config.LoginQueueText;
+        ImGui.SetNextItemWidth(200);
+        if (ImGui.InputText("Queue text contains (comma-separated)", ref phrases, 256))
+        {
+            Config.LoginQueueText = phrases;
+            Config.Save();
+        }
+        ImGui.TextWrapped($"Current dialog text: {(service.QueueDialogText.Length > 0 ? service.QueueDialogText : "(no dialog)")}");
+        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, queue dialog detected: {service.QueueDialogVisible}");
         ImGui.TextUnformatted($"\"Show tips in the login queue\" option: {(Config.ShowDuringLoginQueue ? "on" : "off (turn it on in General)")}");
         ImGui.TextDisabled("If the queue isn't detected, check the dialog's addon name with /xldata ai and enter it above.");
     }

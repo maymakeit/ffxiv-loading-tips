@@ -4,6 +4,7 @@
     <Description>Shows short tips, lore and jokes on loading screens.</Description>
     <PackageProjectUrl>https://github.com/maymakeit/ffxiv-loading-tips</PackageProjectUrl>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>

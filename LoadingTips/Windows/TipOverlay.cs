@@ -52,7 +52,8 @@ public sealed class TipOverlay : Window
         ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 10f * scale);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 1.5f * scale);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(22f, 14f) * scale);
-        pushedVars = 3;
+        ImGui.PushStyleVar(ImGuiStyleVar.Alpha, service.Alpha);
+        pushedVars = 4;
     }
 
     public override void PostDraw()
