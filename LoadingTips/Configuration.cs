@@ -33,6 +33,12 @@ public class Configuration : IPluginConfiguration
     /// <summary>Seconds before a tip on a long loading screen rotates to the next one.</summary>
     public int LoadingRotateSeconds { get; set; } = 12;
 
+    /// <summary>
+    /// Keep the settings window up during loading screens, cutscenes, GPose and with the game UI hidden.
+    /// Only the tip box needs that; this is for testing, set from the Debug tab.
+    /// </summary>
+    public bool KeepSettingsWindowVisible { get; set; } = false;
+
     // State, not settings.
     public HashSet<string> SeenTipIds { get; set; } = [];
 

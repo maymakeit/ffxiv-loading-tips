@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using LoadingTips.Core;
@@ -127,10 +128,35 @@ public sealed class ConfigWindow : Window, IDisposable
         _ => language.ToString(),
     };
 
+    /// <summary>
+    /// The plugin turns off Dalamud's automatic UI hiding so the tip box can draw on loading screens.
+    /// Hide this window ourselves in the same situations, unless the Debug option keeps it up.
+    /// </summary>
+    public override bool DrawConditions()
+    {
+        if (Config.KeepSettingsWindowVisible)
+            return true;
+        var condition = Plugin.Condition;
+        return !(Plugin.GameGui.GameUiHidden
+                 || Plugin.ClientState.IsGPosing
+                 || condition[ConditionFlag.OccupiedInCutSceneEvent]
+                 || condition[ConditionFlag.WatchingCutscene78]
+                 || condition[ConditionFlag.BetweenAreas]
+                 || condition[ConditionFlag.BetweenAreas51]);
+    }
+
     private void DrawDebugTab()
     {
         var service = plugin.TipService;
         var context = service.BuildContext();
+
+        var keepVisible = Config.KeepSettingsWindowVisible;
+        if (ImGui.Checkbox("Keep this window up during loading screens, cutscenes and GPose", ref keepVisible))
+        {
+            Config.KeepSettingsWindowVisible = keepVisible;
+            Config.Save();
+        }
+        ImGui.Separator();
 
         uint territory = Plugin.ClientState.IsLoggedIn ? Plugin.ClientState.TerritoryType : 0u;
         ImGui.TextUnformatted(territory == 0
