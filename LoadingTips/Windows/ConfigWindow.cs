@@ -171,24 +171,9 @@ public sealed class ConfigWindow : Window, IDisposable
 
         ImGui.Separator();
         ImGui.TextUnformatted("Login queue detection");
-        var addon = Config.LoginQueueAddon;
-        ImGui.SetNextItemWidth(200);
-        if (ImGui.InputText("Queue dialog addon", ref addon, 64))
-        {
-            Config.LoginQueueAddon = addon.Trim();
-            Config.Save();
-        }
-        var phrases = Config.LoginQueueText;
-        ImGui.SetNextItemWidth(200);
-        if (ImGui.InputText("Queue text contains (comma-separated)", ref phrases, 256))
-        {
-            Config.LoginQueueText = phrases;
-            Config.Save();
-        }
-        ImGui.TextWrapped($"Current dialog text: {(service.QueueDialogText.Length > 0 ? service.QueueDialogText : "(no dialog)")}");
-        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, queue dialog detected: {service.QueueDialogVisible}");
+        ImGui.TextUnformatted($"Logged in: {Plugin.ClientState.IsLoggedIn}, lobby stage: {LobbyLookup.UpdateStage()} (31 = login queue)");
+        ImGui.TextUnformatted($"In login queue: {(service.QueueDialogVisible ? "yes" : "no")}");
         ImGui.TextUnformatted($"\"Show tips in the login queue\" option: {(Config.ShowDuringLoginQueue ? "on" : "off (turn it on in General)")}");
-        ImGui.TextDisabled("If the queue isn't detected, check the dialog's addon name with /xldata ai and enter it above.");
     }
 
     private static string ExpansionName(int index) => index switch

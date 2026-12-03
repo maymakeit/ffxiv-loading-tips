@@ -50,9 +50,6 @@ public sealed class TipService : IDisposable
     /// <summary>Opacity for the overlay: 1 normally, dropping to 0 as the tip fades out after a loading screen.</summary>
     public float Alpha { get; private set; } = 1f;
 
-    /// <summary>Text of the queue addon when it's visible on the title screen (for Debug).</summary>
-    public string QueueDialogText { get; private set; } = "";
-
     /// <summary>True while one of the game's fade windows is visible (for Debug).</summary>
     public bool FadeAddonVisible { get; private set; }
 
@@ -95,7 +92,7 @@ public sealed class TipService : IDisposable
             lingerEnd = Math.Clamp(config.LingerSeconds, 0f, (float)MaxLingerSeconds);
         }
         wasLoading = loading;
-        FadeAddonVisible = FadeAddons.Any(AddonText.IsVisible);
+        FadeAddonVisible = FadeAddons.Any(AddonLookup.IsVisible);
 
         // After the edge check, so a zone change in the same frame as the load start still counts as the destination.
         TrackTerritory();
@@ -132,8 +129,7 @@ public sealed class TipService : IDisposable
             }
         }
 
-        QueueDialogText = Plugin.ClientState.IsLoggedIn ? "" : AddonText.Read(config.LoginQueueAddon);
-        QueueDialogVisible = QueueDialogText.Length > 0 && MatchesQueueText(QueueDialogText);
+        QueueDialogVisible = !Plugin.ClientState.IsLoggedIn && LobbyLookup.InLoginQueue();
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
         {
             // Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.
@@ -215,12 +211,5 @@ public sealed class TipService : IDisposable
         pendingPick = false;
         lingering = false;
         Alpha = 1f;
-    }
-
-    private bool MatchesQueueText(string text)
-    {
-        // An empty phrase list means "any dialog from that addon counts".
-        var phrases = config.LoginQueueText.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return phrases.Length == 0 || phrases.Any(p => text.Contains(p, StringComparison.OrdinalIgnoreCase));
     }
 }

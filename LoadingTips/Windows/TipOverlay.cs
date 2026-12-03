@@ -39,7 +39,7 @@ public sealed class TipOverlay : Window
         var scale = ImGuiHelpers.GlobalScale;
         var width = float.Min(720f * scale, viewport.WorkSize.X * 0.6f);
         ImGui.SetNextWindowPos(
-            viewport.WorkPos + new Vector2(viewport.WorkSize.X / 2f, viewport.WorkSize.Y * 0.82f),
+            viewport.WorkPos + new Vector2(viewport.WorkSize.X / 2f, viewport.WorkSize.Y * BottomFor(service.ShowReason)),
             ImGuiCond.Always,
             new Vector2(0.5f, 1f));
         ImGui.SetNextWindowSizeConstraints(new Vector2(width, 0), new Vector2(width, float.MaxValue));
@@ -89,6 +89,9 @@ public sealed class TipOverlay : Window
         ImGui.SameLine();
         ImGui.TextWrapped(service.CurrentText ?? "");
     }
+
+    // In the login queue, sit lower so the box clears the queue dialog and Waitingway's window under it.
+    private static float BottomFor(string reason) => reason == "login queue" ? 0.95f : 0.82f;
 
     private static Vector4 AccentFor(string? kind) => kind switch
     {
