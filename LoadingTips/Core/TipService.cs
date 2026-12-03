@@ -13,6 +13,8 @@ public sealed class TipService : IDisposable
     private static readonly TimeSpan DestinationWait = TimeSpan.FromMilliseconds(400);
     private const double FadeOutSeconds = 0.5;
     private const double MaxLingerSeconds = 5;
+    // Upper bound for keeping the queue tip up between leaving the queue and the first loading screen.
+    private static readonly TimeSpan MaxQueueHandoff = TimeSpan.FromSeconds(60);
     // Native windows the game may use for its fade from black; while one is up, the tip keeps lingering.
     private static readonly string[] FadeAddons = ["FadeMiddle", "FadeBack"];
 
@@ -31,6 +33,7 @@ public sealed class TipService : IDisposable
     private bool lingering;
     private DateTime loadingEnded;
     private double lingerEnd;
+    private DateTime queueLeft;
 
     public TipService(Configuration config, TipRepository repository)
     {
@@ -76,7 +79,16 @@ public sealed class TipService : IDisposable
     {
         var now = DateTime.UtcNow;
         var loading = Plugin.Condition[ConditionFlag.BetweenAreas] || Plugin.Condition[ConditionFlag.BetweenAreas51];
-        if (loading && !wasLoading)
+        if (loading && !wasLoading && IsShowing && ShowReason == "login queue")
+        {
+            // First load after the login queue: keep the queue tip instead of swapping text mid-transition,
+            // and treat it as a loading-screen tip so it fades out with the load.
+            pendingPick = false;
+            ShowReason = "loading screen";
+            lingering = false;
+            Alpha = 1f;
+        }
+        else if (loading && !wasLoading)
         {
             pendingPick = true;
             destinationChanged = false;
@@ -129,7 +141,17 @@ public sealed class TipService : IDisposable
             }
         }
 
+        var wasInQueue = QueueDialogVisible;
         QueueDialogVisible = !Plugin.ClientState.IsLoggedIn && LobbyLookup.InLoginQueue();
+        if (wasInQueue && !QueueDialogVisible)
+            queueLeft = now;
+
+        // Through the queue, the game logs in (lobby stage 16) before the first loading screen starts;
+        // keep the queue tip up across that gap.
+        if (IsShowing && ShowReason == "login queue" && !QueueDialogVisible && !Plugin.ClientState.IsLoggedIn
+            && LobbyLookup.LoggingIn() && now - queueLeft < MaxQueueHandoff)
+            return;
+
         if (config.ShowDuringLoginQueue && QueueDialogVisible)
         {
             // Rotate a shown tip on the configured timer; after a failed pick, retry every few seconds, not every frame.
