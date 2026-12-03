@@ -1,0 +1,2284 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "tips": [
+    {
+      "id": "tank.face-away",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Face the boss away from the party, so cleaves and tail swipes hit only you."
+    },
+    {
+      "id": "tank.healer-pace",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Pull at a pace your healer can keep up with. Better to be safe than sorry."
+    },
+    {
+      "id": "tank.mit-early",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Use mitigation before the tankbuster lands. Cooldowns can't undo damage you've already taken."
+    },
+    {
+      "id": "tank.stance",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Main tanking? Don't forget to put tank stance on! Without it, enmity drifts to the DPS."
+    },
+    {
+      "id": "tank.move-less",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Move the boss only as far as you need to. Melee DPS lose damage every time it walks."
+    },
+    {
+      "id": "tank.wall-mit",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "On a big pull, mitigate while the pack gathers, not once your HP is already dropping."
+    },
+    {
+      "id": "tank.swap",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Agree on the tank swap order with your co-tank before the pull. Provoke and Shirk do the rest."
+    },
+    {
+      "id": "tank.new-tank",
+      "kind": "practical",
+      "roles": [
+        "tank"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Sprout, or trying out tanking? Say so at the start. Parties are far more patient when they know."
+    },
+    {
+      "id": "healer.dps-gcds",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The goal is a living party, not full HP bars. Spend spare GCDs on damage."
+    },
+    {
+      "id": "healer.raise-healer",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Several players down? Raise the co-healer and anyone else who can raise first, so you share the recovery."
+    },
+    {
+      "id": "healer.ogcd-first",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "oGCD heals are free. Use them before spending a GCD on healing."
+    },
+    {
+      "id": "healer.shield-timing",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Shields go on before the hit. Regens and big heals come after it."
+    },
+    {
+      "id": "healer.swift-raise",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Swiftcast before Raise gets a player back up without a long cast in the middle of mechanics."
+    },
+    {
+      "id": "healer.esuna",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Debuffs with a white bar above the icon can be cleansed. Those are the ones Esuna is for."
+    },
+    {
+      "id": "healer.ground-heals",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Place ground heals where the party will stack, not where they're standing right now."
+    },
+    {
+      "id": "healer.dot",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Keep your DoT up. Over a long fight it's a big part of a healer's damage."
+    },
+    {
+      "id": "healer.trust-hots",
+      "kind": "practical",
+      "roles": [
+        "healer"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Trust your Regens and other heals over time. You may not need that extra heal, but if in doubt, cast it."
+    },
+    {
+      "id": "dps.positionals",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "melee"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The markers on the enemy's target ring show its rear and flanks. That's where positionals go."
+    },
+    {
+      "id": "dps.dont-pull",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Let the tank pull. A DPS who pulls first becomes the tank, and the healer may not agree."
+    },
+    {
+      "id": "dps.hitbox",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "melee"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Stand at the edge of the boss's target ring, not inside it. You'll have less distance to cover when you dodge."
+    },
+    {
+      "id": "dps.ranged-move",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "ranged"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Physical ranged can attack on the move, so you're often the best one to handle a moving mechanic."
+    },
+    {
+      "id": "dps.ranged-heal-range",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "ranged"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Physical ranged: your reach is long, but your healer's area heals aren't. Stay close enough to catch them."
+    },
+    {
+      "id": "dps.addle-feint",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "melee",
+        "caster"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Addle and Feint aren't just for tanks. Use them on big raidwides to ease the healer's job."
+    },
+    {
+      "id": "dps.uptime",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A GCD lost to a mechanic is fine. A death costs far more. Survive first, then rotate."
+    },
+    {
+      "id": "dps.aoe",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "On big trash pulls, switch to your area attacks. Single-target rotations waste damage on a pack."
+    },
+    {
+      "id": "dps.interrupt",
+      "kind": "practical",
+      "roles": [
+        "tank",
+        "dps"
+      ],
+      "dpsTypes": [
+        "ranged"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A pulsing cast bar can be interrupted. Interject and Head Graze exist for exactly this."
+    },
+    {
+      "id": "duty.greet",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Say hello when you enter. A greeting costs nothing and sets the mood for the whole run."
+    },
+    {
+      "id": "duty.first-time",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "First time in a duty? Saying so is fine. Most players are happy to explain the mechanics."
+    },
+    {
+      "id": "duty.new-player",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A new player in a roulette gives the whole party a bonus. Be kind to them."
+    },
+    {
+      "id": "duty.cutscenes",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Someone may be watching the cutscenes for the first time. A short wait won't hurt."
+    },
+    {
+      "id": "duty.ask-advice",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Not everyone wants advice. Ask before giving tips, and keep it friendly."
+    },
+    {
+      "id": "duty.leave-early",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Leaving a duty early earns you a penalty and the rest of the party a long wait."
+    },
+    {
+      "id": "duty.wait-load",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Wait for the whole party before pulling. Someone may still be on a loading screen like this one."
+    },
+    {
+      "id": "duty.commend",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Commend the player who helped most. It's a free thank-you, and it means more than you'd think."
+    },
+    {
+      "id": "duty.votekick",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Vote kicks are for real problems, not for someone who is still learning."
+    },
+    {
+      "id": "duty.pass-owned",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Already own that minion or orchestrion roll? Consider passing, so someone who doesn't can get it."
+    },
+    {
+      "id": "duty.try-tanking",
+      "kind": "practical",
+      "roles": [
+        "healer",
+        "dps"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Think the pace is too slow? Try tanking yourself sometime. You'll learn the dungeons, and queues pop fast."
+    },
+    {
+      "id": "duty.dc",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Disconnects happen. Give a returning player a moment before the next pull."
+    },
+    {
+      "id": "duty.stack-spread",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Stack markers mean stand together, spread markers mean stand apart. Unsure? Follow the group."
+    },
+    {
+      "id": "duty.orange",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Orange ground markers show where an attack will land. Step out before the cast bar finishes."
+    },
+    {
+      "id": "duty.enemy-families",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Enemy families share attacks: morbols love Bad Breath, many voidsent use gaze attacks. Know the lore, dodge the move."
+    },
+    {
+      "id": "qol.return",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Return takes you home for free. Set your home point at an aetheryte you visit often."
+    },
+    {
+      "id": "qol.favorites",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Mark favourite aetherytes in the Teleport menu to make trips there cheaper."
+    },
+    {
+      "id": "qol.dresser",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Store outfits in the Glamour Dresser to free up inventory and still wear them as glamour."
+    },
+    {
+      "id": "qol.plates",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Link a glamour plate to a gearset, so changing job changes your look too."
+    },
+    {
+      "id": "qol.retainer-sell",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Retainers can sell your items on the market board while you're out adventuring."
+    },
+    {
+      "id": "qol.chocobo",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "overworld"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Your chocobo companion can tank, heal or attack. Pick its stance in the companion menu."
+    },
+    {
+      "id": "qol.hunting-log",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "overworld"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Hunting Log gives easy experience in each job's early levels."
+    },
+    {
+      "id": "qol.status-hover",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Hover over any status icon, on you or an enemy, to read what it does. Handy in unfamiliar fights."
+    },
+    {
+      "id": "qol.desynth",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Desynthesis and materia extraction turn old gear into something useful instead of vendor trash."
+    },
+    {
+      "id": "qol.mb-search",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Right-click an item and choose Search for Item to check its market board listings."
+    },
+    {
+      "id": "qol.autotranslate-tab",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Type the start of a word in chat and press Tab. Auto-translate suggests phrases every player sees in their own language."
+    },
+    {
+      "id": "qol.autotranslate-arrows",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Text between green and red arrows in chat is auto-translated. Players on other languages read it in theirs."
+    },
+    {
+      "id": "qol.camera",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Zoom the camera out. Seeing more of the floor makes ground markers much easier to dodge."
+    },
+    {
+      "id": "qol.battle-effects",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Turn down other players' battle effects in your settings. Less sparkle on screen makes the boss's tells easier to spot."
+    },
+    {
+      "id": "qol.duty-support",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Duty Support lets you run many story dungeons with NPCs. No queue, no pressure."
+    },
+    {
+      "id": "community.jump-come-here",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A player jumping on the spot usually means \"come here\" or \"look at this\". Go see what they found."
+    },
+    {
+      "id": "community.sprout",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The green leaf next to a name marks a new player. Patient veterans make the next generation of good ones."
+    },
+    {
+      "id": "community.cs",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"CS\" in party chat means someone is watching a cutscene. Wait for them before the pull."
+    },
+    {
+      "id": "community.w2w",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"W2W\" means wall to wall: the tank pulls everything up to the next locked gate in one go."
+    },
+    {
+      "id": "community.kill-order",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Numbered attack signs above enemies show the kill order. Hit 1 first, then 2, and so on."
+    },
+    {
+      "id": "community.gaze",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "An eye icon on an enemy's cast means a gaze attack. Turn your back to it before the cast finishes."
+    },
+    {
+      "id": "community.slidecast",
+      "kind": "practical",
+      "roles": [
+        "healer",
+        "dps"
+      ],
+      "dpsTypes": [
+        "caster"
+      ],
+      "duties": [
+        "dungeon",
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "You can start moving just before a cast bar finishes. Players call it slidecasting, and it keeps your casts going."
+    },
+    {
+      "id": "community.o7",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"o/\" in chat is a wave and \"o7\" is a salute. Wave back; it's free."
+    },
+    {
+      "id": "community.fake-melee",
+      "kind": "practical",
+      "roles": [
+        "dps"
+      ],
+      "dpsTypes": [
+        "ranged",
+        "caster"
+      ],
+      "duties": [
+        "raid",
+        "trial"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"Fake melee\" means a ranged DPS stands in melee range to take the melee spots in a mechanic."
+    },
+    {
+      "id": "community.no-bonus",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "\"No bonus\" in a party listing means only players who already cleared that fight should join."
+    },
+    {
+      "id": "community.danger-dorito",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A triangle sign the party puts over a player's head, the \"danger dorito\", means follow them. They know the safe spots."
+    },
+    {
+      "id": "lore.aetherytes",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Teleport fees aren't a tax: they repay the Ul'dahn investors who funded rebuilding the aetherytes after the Calamity."
+    },
+    {
+      "id": "lore.primals",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Beat a primal and it can still return: its worshippers just need enough crystals and faith to summon it again."
+    },
+    {
+      "id": "lore.tonberries",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Tonberries were once people. They descend from the folk of Nym, shrunk over generations by a strange illness."
+    },
+    {
+      "id": "lore.the-ruby-sea",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Ruby Sea"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Unlike the Sahagin, Kojin have no gills. They live underwater in bubbles of air conjured by magic."
+    },
+    {
+      "id": "lore.coerthas",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Coerthas Central Highlands"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Coerthas was green woodland before the Calamity. Its endless snow only came with the Calamity."
+    },
+    {
+      "id": "lore.kugane",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "Kugane"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "In Hingashi an aetheryte is a tenkonto, and only the secretive Onishishu guild may build or repair one."
+    },
+    {
+      "id": "lore.idyllshire",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "Idyllshire"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Idyllshire is laid out like a book: its gates are the Prologue and Epilogue, and the Cenotaph between them is the spine."
+    },
+    {
+      "id": "lore.mor-dhona",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Mor Dhona"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Revenant's Toll is a grim name: few villagers got out before falling airships crushed their homes."
+    },
+    {
+      "id": "lore.chimeras",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "Azys Lla"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Naturalists file chimeras as unclassifiable. Azys Lla hints why: the Allagans likely bred them in labs."
+    },
+    {
+      "id": "lore.rak-tika-greatwood",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "shb",
+      "zones": [
+        "The Rak'tika Greatwood"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Rak'tika's giant trees overgrew the capital of the Ronkan Empire. Its stone ruins still lie beneath the canopy."
+    },
+    {
+      "id": "lore.labyrinthos",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "ew",
+      "zones": [
+        "Labyrinthos"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Those blocky grapes in Labyrinthos? A Sharlayan prototype strain bred to travel well, looks be damned."
+    },
+    {
+      "id": "lore.pictomancer",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Pictomancy traces to Archon Relm, a wandering artist who swapped her staff for an enchanted brush."
+    },
+    {
+      "id": "lore.primals-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Tempering changes bodies: Leviathan's \"drowned\" grow wavekin features, and Ramuh's tempered sylphs grow long beards."
+    },
+    {
+      "id": "lore.aetherytes-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Aetherytes are the planet's aether made solid. Attuning means your own aether learns to resonate with one."
+    },
+    {
+      "id": "lore.la-noscea",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Lower La Noscea"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "La Noscea is named for a navigator who died of scurvy just two days before his ship finally reached land."
+    },
+    {
+      "id": "lore.samurai",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Samurai's three Sen are Setsu, Getsu and Ka: snow, moon and flower, a classic trio of Japanese seasonal art."
+    },
+    {
+      "id": "lore.gridania",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Gridania"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Gridanian loggers may fell only trees the Hearers allow, and must plant a seedling for every one they cut."
+    },
+    {
+      "id": "lore.dravanian-hinterlands",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Dravanian Hinterlands"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Daggers never got a new name: Sharlayan scholars proposed more names than there were stone columns."
+    },
+    {
+      "id": "lore.the-lochs",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Lochs"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Beneath salty Loch Seld lie the ruins of Skalla, a stone city drowned when floods filled its ravine."
+    },
+    {
+      "id": "lore.ul-dah",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Ul'dah"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Ul'dah began as a well: Lalafell found water beneath Thanalan's dry ground, and a city grew around it."
+    },
+    {
+      "id": "lore.il-mheg",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "shb",
+      "zones": [
+        "Il Mheg"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Il Mheg was once the human kingdom of Voeburt, until the Flood of Light drove people out and the fae moved in."
+    },
+    {
+      "id": "lore.thavnair",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "ew",
+      "zones": [
+        "Thavnair"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Radz-at-Han, birthplace of modern alchemy, kept Garlemald at bay with a treaty rather than an army."
+    },
+    {
+      "id": "lore.urqopacha",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [
+        "Urqopacha"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Urqopacha's name comes from Quechua, an Andean language, and means roughly \"land of sierras.\""
+    },
+    {
+      "id": "lore.mor-dhona-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Mor Dhona"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Keeper of the Lake is the wreck of the Garlean flagship Agrius, with a great wyrm's body still coiled around it."
+    },
+    {
+      "id": "lore.kugane-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "Kugane"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Hingan baths are traditionally taken nude, but cosmopolitan Kugane asks bathers to wear a suit."
+    },
+    {
+      "id": "lore.primals-3",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A primal keeps its body by draining the land's life. Lush country near a summoning can wither into waste."
+    },
+    {
+      "id": "lore.dragoon",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Dragoon skills borrow Norse myth: Geirskogul is a valkyrie, and Nastrond is the hall where Nidhogg gnaws the dead."
+    },
+    {
+      "id": "lore.dravanian-hinterlands-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Dravanian Hinterlands"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Sharlayans planned to leave Dravania over years, then emptied their colony in one evening after Ala Mhigo fell."
+    },
+    {
+      "id": "lore.the-fringes",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Fringes"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Legend says the first monk punched a mountain for decades, until the hollow became the first temple of the Fist."
+    },
+    {
+      "id": "lore.ninja",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The ninja's mudras Ten, Chi and Jin mean Heaven, Earth and Man. Fumble the signs and you get a rabbit."
+    },
+    {
+      "id": "lore.viper",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Turali hunters built the viper style by studying a deadly serpent, so they could face the dreaded tural vidraal."
+    },
+    {
+      "id": "lore.limsa-lominsa",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [
+        "Limsa Lominsa"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Piracy is illegal in Limsa Lominsa. Privateering isn't, as long as the ship you plunder is Garlean."
+    },
+    {
+      "id": "lore.the-azim-steppe",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "The Azim Steppe"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "On the Steppe, khaat means lake, khaal river and khaa spring. Azim Khaat is simply Azim's Lake."
+    },
+    {
+      "id": "lore.yak-t-el",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "dt",
+      "zones": [
+        "Yak T'el"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Yak T'el's blue pools are cenotes: natural wells that form when water fills collapsed sinkholes."
+    },
+    {
+      "id": "lore.sea-of-clouds",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "hw",
+      "zones": [
+        "The Sea of Clouds"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Sea of Clouds' wisent were meant to be farmed for meat, milk and hides. The plan failed and the herd went feral."
+    },
+    {
+      "id": "lore.calendar",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "An Eorzean moon lasts 32 days, four weeks of eight. A full Eorzean year passes in about 18 and a half real days."
+    },
+    {
+      "id": "lore.yanxia",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "sb",
+      "zones": [
+        "Yanxia"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Folk of the Gensui Chain eat three meals a day, not the usual two, and boast of it as proof of plenty."
+    },
+    {
+      "id": "lore.black-mage",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Black magic was born in the Fifth Astral Era. Mhach's war with Amdapor drained the land and helped bring an Umbral Era."
+    },
+    {
+      "id": "lore.black-mage-hat",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A Black Mage's wide hat is a relic of Mhach, made to shield the eyes from the cursed gaze many voidsent have."
+    },
+    {
+      "id": "lore.black-mage-eyecloth",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Voidsent gazes were so dangerous that some Black Mage hats came with a cloth to blindfold one eye completely."
+    },
+    {
+      "id": "lore.shatotto-hat",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "arr",
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The first black mages, like the sorceress Shatotto, likely never wore the big hat. It only became needed with voidmagic."
+    },
+    {
+      "id": "lore.thavnair-2",
+      "kind": "lore",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": "ew",
+      "zones": [
+        "Thavnair"
+      ],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Khadga looks like a giant sword. Legend says it was forged for war, then sealed in stone when peace was chosen."
+    },
+    {
+      "id": "humor.lala-strides",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Lalafell in your party makes greater strides for success. Literally."
+    },
+    {
+      "id": "humor.floor-tank",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Reminder: the floor is not a valid tank."
+    },
+    {
+      "id": "humor.df-bathroom",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Duty Finder always pops the moment you leave for a snack. Science can't explain it."
+    },
+    {
+      "id": "humor.rdm-raise",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Somewhere, a Red Mage is very proud of their one raise."
+    },
+    {
+      "id": "humor.retainer",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Your retainer is out on a venture, carrying more than you could ever lift."
+    },
+    {
+      "id": "humor.miqote-alts",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Miqo'te in your party has, statistically, at least three alts."
+    },
+    {
+      "id": "humor.moogle",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Moogles have opinions about your glamour. They're just too polite to say so, kupo."
+    },
+    {
+      "id": "humor.jumper",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "That player jumping through the whole dungeon isn't lost. They're just happy to be here."
+    },
+    {
+      "id": "humor.healer-buttons",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The healer isn't ignoring you. The healer is pressing seventeen buttons at once."
+    },
+    {
+      "id": "humor.repairs-vs-glamour",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Gil spent on repairs: minimal. Gil spent on glamour: let's not talk about it."
+    },
+    {
+      "id": "humor.wipe",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "It's not a wipe. It's a tactical floor inspection."
+    },
+    {
+      "id": "humor.chocobo-stable",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Your chocobo has been waiting patiently in its stable. It forgives you. Mostly."
+    },
+    {
+      "id": "humor.hrothgar",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Hrothgar fur isn't a glamour choice. They just look that good."
+    },
+    {
+      "id": "humor.warrior",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "The Warrior heals themselves so much the healer has time to enjoy the scenery."
+    },
+    {
+      "id": "humor.bard",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Bards hear music in everything. Even in the boss's last scream."
+    },
+    {
+      "id": "humor.blm",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Black Mages are still deciding whether that ground marker is worth moving out of."
+    },
+    {
+      "id": "humor.fishing",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Fishing: the only content where the final boss is a trout, and it wins."
+    },
+    {
+      "id": "humor.ninja-run",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Ninjas run everywhere. Nobody has ever seen one walk."
+    },
+    {
+      "id": "humor.housing",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Somewhere, a player is rearranging the same furniture for the fourth hour in a row."
+    },
+    {
+      "id": "humor.dancer",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "any"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "A Dancer just picked you as their partner. Act cool."
+    },
+    {
+      "id": "humor.pikmin",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "trial",
+        "raid",
+        "alliance"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Following the danger dorito turns the whole party into Pikmin. Stay close to your leader, little ones."
+    }
+  ]
+}
