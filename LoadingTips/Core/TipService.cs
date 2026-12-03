@@ -137,7 +137,7 @@ public sealed class TipService : IDisposable
 
     private HashSet<uint> VisitedForCurrentCharacter()
     {
-        var contentId = Plugin.ClientState.LocalContentId;
+        var contentId = Plugin.PlayerState.ContentId;
         if (!config.VisitedTerritoriesByCharacter.TryGetValue(contentId, out var set))
         {
             set = [];
