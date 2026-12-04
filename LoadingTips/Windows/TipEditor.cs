@@ -20,6 +20,7 @@ public sealed class TipEditor
     private const string NewTipSource = "new";
     private static readonly Vector4 ErrorColor = new(1f, 0.45f, 0.45f, 1f);
     private static readonly Vector4 OkColor = new(0.55f, 0.85f, 0.55f, 1f);
+    private static readonly Vector4 UnsavedColor = new(0.95f, 0.8f, 0.4f, 1f);
 
     private readonly Plugin plugin;
 
@@ -34,6 +35,12 @@ public sealed class TipEditor
     private string questSearch = "";
     private string status = "";
     private bool statusIsError;
+    // The draft as it was loaded or last saved, to tell whether there are unsaved changes.
+    private string snapshot = "";
+    // What to open once the user confirms discarding unsaved changes: a tip, or null for a new tip.
+    private Tip? pendingTip;
+    private bool pendingNewTip;
+    private bool openDiscardPopup;
 
     public TipEditor(Plugin plugin) => this.plugin = plugin;
 
@@ -44,6 +51,7 @@ public sealed class TipEditor
 
     public void Draw()
     {
+        DrawDiscardPopup();
         DrawPacksBar();
         ImGui.Separator();
 
@@ -67,9 +75,9 @@ public sealed class TipEditor
         ImGui.TextWrapped(Repository.PacksDirectory);
         if (ImGui.Button("Reload packs"))
         {
-            // A new tip that isn't saved yet survives the reload; anything else shows the fresh copy.
+            // Unsaved edits (a new tip or changes to an existing one) survive the reload; otherwise show the fresh copy.
             Repository.Load();
-            if (draft?.Source != NewTipSource)
+            if (draft?.Source != NewTipSource && !IsDirty)
                 Reselect();
             SetStatus($"Reloaded: {Repository.Tips.Count} tips.");
         }
@@ -92,7 +100,7 @@ public sealed class TipEditor
     private void DrawList()
     {
         if (ImGui.Button("New tip", new Vector2(-1, 0)))
-            StartNewTip();
+            RequestOpen(null);
 
         ImGui.SetNextItemWidth(-1);
         ImGui.InputTextWithHint("##filter", "Search id or text", ref filter, 100);
@@ -127,7 +135,7 @@ public sealed class TipEditor
             using (ImRaii.PushColor(ImGuiCol.Text, TipOverlay.AccentFor(tip.Kind)))
             {
                 if (ImGui.Selectable($"{tip.Id}{(mine ? " *" : "")}##{tip.Id}", tip.Id == selectedId && draft?.Source != NewTipSource))
-                    Select(tip);
+                    RequestOpen(tip);
             }
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(tip.Text);
@@ -147,6 +155,59 @@ public sealed class TipEditor
                || Languages.Any(l => Repository.TranslationFor(tip.Id, l)?.Contains(filter, StringComparison.OrdinalIgnoreCase) == true);
     }
 
+    private bool IsDirty => draft != null && Snapshot() != snapshot;
+
+    private string Snapshot() =>
+        draft == null ? "" : TipRepository.ToJson(draft) + "\n" + string.Join("\n", draftTranslations.OrderBy(p => p.Key).Select(p => $"{p.Key}={p.Value}"));
+
+    /// <summary>Opens a tip (or a new tip when null), asking first if the current one has unsaved changes.</summary>
+    private void RequestOpen(Tip? tip)
+    {
+        if (tip != null && tip.Id == selectedId && draft?.Source != NewTipSource)
+            return;
+        if (IsDirty)
+        {
+            pendingTip = tip;
+            pendingNewTip = tip == null;
+            openDiscardPopup = true;
+            return;
+        }
+        Open(tip);
+    }
+
+    private void Open(Tip? tip)
+    {
+        if (tip == null)
+            StartNewTip();
+        else
+            Select(tip);
+    }
+
+    private void DrawDiscardPopup()
+    {
+        if (openDiscardPopup)
+        {
+            ImGui.OpenPopup("Discard changes?");
+            openDiscardPopup = false;
+        }
+        using var popup = ImRaii.PopupModal("Discard changes?", ImGuiWindowFlags.AlwaysAutoResize);
+        if (!popup)
+            return;
+        ImGui.TextUnformatted($"{draft?.Id} has unsaved changes.");
+        if (ImGui.Button("Discard and continue"))
+        {
+            Open(pendingNewTip ? null : pendingTip);
+            pendingTip = null;
+            ImGui.CloseCurrentPopup();
+        }
+        ImGui.SameLine();
+        if (ImGui.Button("Keep editing"))
+        {
+            pendingTip = null;
+            ImGui.CloseCurrentPopup();
+        }
+    }
+
     private void Select(Tip tip)
     {
         selectedId = tip.Id;
@@ -157,6 +218,7 @@ public sealed class TipEditor
         zonesText = string.Join(", ", draft.Zones);
         questSearch = "";
         status = "";
+        snapshot = Snapshot();
     }
 
     private void StartNewTip()
@@ -169,6 +231,7 @@ public sealed class TipEditor
         zonesText = "";
         questSearch = "";
         status = "";
+        snapshot = Snapshot();
     }
 
     /// <summary>After a reload or save, point the form at the fresh copy of the selected tip.</summary>
@@ -200,6 +263,12 @@ public sealed class TipEditor
         var isNew = draft.Source == NewTipSource;
         var inEditorPack = !isNew && Repository.InEditorPack(draft.Id);
         DrawSourceLine(isNew, inEditorPack);
+        if (IsDirty && !isNew)
+        {
+            ImGui.SameLine();
+            using var color = ImRaii.PushColor(ImGuiCol.Text, UnsavedColor);
+            ImGui.TextUnformatted("Unsaved changes");
+        }
 
         // Id
         var id = draft.Id;
@@ -371,7 +440,11 @@ public sealed class TipEditor
             ImGui.SameLine();
             if (ImGui.SmallButton("Clear"))
                 draft.RequiresQuest = null;
-            ImGui.TextDisabled("Tips with a required quest stay hidden until the quest check is added.");
+            ImGui.TextDisabled(!Plugin.ClientState.IsLoggedIn
+                ? "The tip shows once the character has finished this quest."
+                : TipPicker.QuestDone(quest.Value)
+                    ? "This character has finished it, so the tip can show."
+                    : "This character hasn't finished it yet, so the tip stays hidden.");
         }
 
         using var popup = ImRaii.Popup("QuestPicker");

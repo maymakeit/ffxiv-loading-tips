@@ -119,6 +119,14 @@ public sealed class TipRepository
             }
             else
             {
+                foreach (var entry in pack.Tips.ToList())
+                {
+                    var errors = TipValidator.CheckText(entry.Text, "text").ToList();
+                    if (errors.Count == 0)
+                        continue;
+                    LoadMessages.Add($"{fileName}: skipped {(entry.Id.Length > 0 ? entry.Id : "an entry")}: {string.Join(", ", errors)}");
+                    pack.Tips.Remove(entry);
+                }
                 AddTranslations(translations, pack);
             }
         }
@@ -164,7 +172,7 @@ public sealed class TipRepository
         // A bundled tip whose tags and text weren't changed (only its translation was) isn't copied into the pack,
         // so later fixes to the bundled version still reach it.
         var builtIn = BuiltInTip(saved.Id);
-        var unchanged = builtIn != null && ToJson(builtIn) == ToJson(saved);
+        var unchanged = builtIn != null && ToJson(Normalized(builtIn)) == ToJson(Normalized(saved));
         UpdatePack("en", pack =>
         {
             pack.Tips.RemoveAll(t => t.Id == saved.Id);
@@ -194,9 +202,25 @@ public sealed class TipRepository
             var pack = ReadFile(file);
             if (pack == null || pack.Tips.RemoveAll(t => t.Id == id) == 0)
                 continue;
-            WritePack(file, pack);
+            if (pack.Tips.Count == 0)
+                File.Delete(file);
+            else
+                WritePack(file, pack);
         }
         Load();
+    }
+
+    /// <summary>A copy with tag lists in the standard order, so a reordered tag list doesn't count as a change.</summary>
+    private static Tip Normalized(Tip tip)
+    {
+        static List<string> Order(List<string> values, string[] options) =>
+            values.OrderBy(v => Array.IndexOf(options, v) is var i && i < 0 ? int.MaxValue : i).ThenBy(v => v).ToList();
+        var copy = tip.Clone();
+        copy.Roles = Order(copy.Roles, TipValidator.Roles);
+        copy.DpsTypes = Order(copy.DpsTypes, TipValidator.DpsTypes);
+        copy.Duties = Order(copy.Duties, TipValidator.Duties);
+        copy.Zones = copy.Zones.Order(StringComparer.OrdinalIgnoreCase).ToList();
+        return copy;
     }
 
     /// <summary>One tip as JSON, ready to paste into the tips array of en.json.</summary>
@@ -252,7 +276,8 @@ public sealed class TipRepository
             throw new InvalidOperationException($"{Path.GetFileName(path)} couldn't be read; fix or remove it first.");
         pack ??= new TipPack { Language = language };
         change(pack);
-        if (pack.Tips.Count == 0 && language != "en")
+        // Never leave an empty pack behind, English included (saving only a translation must not create my-tips.json).
+        if (pack.Tips.Count == 0)
         {
             if (File.Exists(path))
                 File.Delete(path);
