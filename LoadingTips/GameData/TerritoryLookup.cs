@@ -24,6 +24,9 @@ public static class TerritoryLookup
         var sheet = Plugin.DataManager.GetExcelSheet<TerritoryType>();
         if (!sheet.TryGetRow(territoryId, out var territory))
             return null;
+        // Heaven-on-High floors have no ContentFinderCondition, but every deep dungeon floor has intended use 31.
+        if (territory.TerritoryIntendedUse.RowId == 31)
+            return "deep-dungeon";
         var cfc = territory.ContentFinderCondition;
         if (cfc.RowId == 0)
             return "overworld";
@@ -37,11 +40,12 @@ public static class TerritoryLookup
             28 => "raid",     // Ultimate raids
             37 => "raid",     // Chaotic Alliance Raid
             6 => "pvp",
-            9 => "treasure",  // Treasure Hunt: map dungeons like the Aquapolis, Uznair canals, Excitatron 6000
+            9 => "treasure",
+            21 => "deep-dungeon", // Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse  // Treasure Hunt: map dungeons like the Aquapolis, Uznair canals, Excitatron 6000
             26 => "field",    // Eureka
             29 => "field",    // Save the Queen: Bozjan Southern Front, Zadnor, Delubrum Reginae
             38 => "field",    // Occult Crescent
-            _ => null,        // e.g. deep dungeons, quest battles, Gold Saucer: only "any" tips show there
+            _ => null,        // e.g. quest battles, Gold Saucer: only "any" tips show there
         };
     }
 }

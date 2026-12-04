@@ -11,13 +11,13 @@ public static class TipValidator
     public static readonly string[] Kinds = ["practical", "lore", "humor"];
     public static readonly string[] Roles = ["any", "tank", "healer", "dps"];
     public static readonly string[] DpsTypes = ["melee", "ranged", "caster"];
-    public static readonly string[] Duties = ["any", "overworld", "dungeon", "trial", "raid", "alliance", "pvp", "field", "treasure"];
+    public static readonly string[] Duties = ["any", "overworld", "dungeon", "trial", "raid", "alliance", "pvp", "field", "treasure", "deep-dungeon"];
     public static readonly string?[] Expansions = [null, "arr", "hw", "sb", "shb", "ew", "dt"];
 
     /// <summary>What each duty tag covers, for the editor's tooltips.</summary>
     public static string DutyDescription(string duty) => duty switch
     {
-        "any" => "Anywhere, including places with no duty tag (deep dungeons, Gold Saucer, quest battles).",
+        "any" => "Anywhere, including places with no duty tag (Gold Saucer, quest battles).",
         "overworld" => "Open zones, cities, housing and other places that aren't duties.",
         "dungeon" => "Dungeons, including variant and criterion dungeons.",
         "trial" => "Trials.",
@@ -27,6 +27,7 @@ public static class TipValidator
         "field" => "Field operations: Eureka, Bozja (Southern Front, Zadnor, Delubrum Reginae) and Occult Crescent.",
         "treasure" => "Treasure hunts: the map dungeons, like the Aquapolis, the Uznair canals and the Excitatron 6000. " +
                       "Digging up a map out in a zone counts as overworld.",
+        "deep-dungeon" => "Deep dungeons: Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse.",
         _ => duty,
     };
 
