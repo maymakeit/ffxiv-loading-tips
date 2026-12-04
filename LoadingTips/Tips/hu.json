@@ -120,7 +120,7 @@
     },
     {
       "id": "duty.cutscenes",
-      "text": "Lehet, hogy valaki most látja először az átvezetőket. Egy kis várakozás nem árt."
+      "text": "Lehet, hogy valaki most látja először a videókat. Egy kis várakozás nem árt."
     },
     {
       "id": "duty.ask-advice",
@@ -236,7 +236,7 @@
     },
     {
       "id": "community.cs",
-      "text": "A „CS” a party chatben azt jelenti, hogy valaki átvezetőt néz. Várd meg pull előtt."
+      "text": "A „CS” a party chatben azt jelenti, hogy valaki videót néz. Várd meg pull előtt."
     },
     {
       "id": "community.w2w",
