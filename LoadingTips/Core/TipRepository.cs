@@ -40,6 +40,7 @@ public sealed class TipRepository
     private readonly Dictionary<string, Dictionary<string, string>> translations = new();
     private readonly Dictionary<string, Dictionary<string, string>> builtInTranslations = new();
     private readonly HashSet<string> editorPackIds = [];
+    private string? editorPackJson;
 
     public TipRepository(string packsDirectory) => this.packsDirectory = packsDirectory;
 
@@ -62,6 +63,8 @@ public sealed class TipRepository
         translations.Clear();
         builtInTranslations.Clear();
         editorPackIds.Clear();
+        var editorEnglishPath = EditorPackPath("en");
+        editorPackJson = File.Exists(editorEnglishPath) ? File.ReadAllText(editorEnglishPath) : null;
 
         // Bundled packs.
         var tips = new Dictionary<string, Tip>();
@@ -71,6 +74,7 @@ public sealed class TipRepository
             var pack = ReadResource(name);
             if (pack == null)
                 continue;
+            pack.Language ??= LanguageFromFileName(name[ResourcePrefix.Length..]);
             if (pack.Language == "en")
             {
                 foreach (var tip in pack.Tips)
@@ -170,12 +174,13 @@ public sealed class TipRepository
         foreach (var (language, text) in translationTexts)
         {
             // Don't copy a bundled translation into the user pack unchanged.
-            var keep = !string.IsNullOrWhiteSpace(text) && text != BuiltInTranslation(saved.Id, language);
+            var trimmed = text.Trim();
+            var keep = trimmed.Length > 0 && trimmed != BuiltInTranslation(saved.Id, language);
             UpdatePack(language, pack =>
             {
                 pack.Tips.RemoveAll(t => t.Id == saved.Id);
                 if (keep)
-                    pack.Tips.Add(new Tip { Id = saved.Id, Text = text.Trim() });
+                    pack.Tips.Add(new Tip { Id = saved.Id, Text = trimmed });
             });
         }
         Load();
@@ -202,10 +207,14 @@ public sealed class TipRepository
         JsonSerializer.Serialize(new { id, text }, WriteOptions);
 
     /// <summary>The editor's English pack as JSON, or null when it doesn't exist yet.</summary>
-    public string? EditorPackJson()
+    public string? EditorPackJson() => editorPackJson;
+
+    /// <summary>"name.hu.json" is a Hungarian pack; a name without a language code is English.</summary>
+    private static string LanguageFromFileName(string fileName)
     {
-        var path = EditorPackPath("en");
-        return File.Exists(path) ? File.ReadAllText(path) : null;
+        var parts = Path.GetFileNameWithoutExtension(fileName).Split('.');
+        var last = parts[^1];
+        return parts.Length > 1 && last.Length is 2 or 3 && last.All(char.IsAsciiLetterLower) ? last : "en";
     }
 
     private IEnumerable<string> UserPackFiles()
@@ -266,8 +275,8 @@ public sealed class TipRepository
 
     private static void AddTranslations(Dictionary<string, Dictionary<string, string>> target, TipPack pack)
     {
-        if (!target.TryGetValue(pack.Language, out var map))
-            target[pack.Language] = map = new Dictionary<string, string>();
+        if (!target.TryGetValue(pack.Language ?? "en", out var map))
+            target[pack.Language ?? "en"] = map = new Dictionary<string, string>();
         foreach (var t in pack.Tips.Where(t => !string.IsNullOrWhiteSpace(t.Id) && t.Text.Length > 0))
             map[t.Id] = t.Text;
     }
@@ -297,7 +306,12 @@ public sealed class TipRepository
         {
             var pack = JsonSerializer.Deserialize<TipPack>(File.ReadAllText(path), ReadOptions);
             if (pack == null)
+            {
                 LoadMessages.Add($"{Path.GetFileName(path)}: empty file");
+                return null;
+            }
+            // A translation pack without "language" must not be read as English tips with default tags.
+            pack.Language ??= LanguageFromFileName(path);
             return pack;
         }
         catch (Exception e)

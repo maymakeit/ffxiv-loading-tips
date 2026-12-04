@@ -6,7 +6,8 @@ namespace LoadingTips.Core;
 public sealed class TipPack
 {
     public int SchemaVersion { get; set; } = 1;
-    public string Language { get; set; } = "en";
+    /// <summary>"en" for the base pack, otherwise the language it translates. When a pack leaves it out, it comes from the file name.</summary>
+    public string? Language { get; set; }
     public List<Tip> Tips { get; set; } = [];
 }
 

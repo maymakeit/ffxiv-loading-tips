@@ -67,8 +67,10 @@ public sealed class TipEditor
         ImGui.TextWrapped(Repository.PacksDirectory);
         if (ImGui.Button("Reload packs"))
         {
+            // A new tip that isn't saved yet survives the reload; anything else shows the fresh copy.
             Repository.Load();
-            Reselect();
+            if (draft?.Source != NewTipSource)
+                Reselect();
             SetStatus($"Reloaded: {Repository.Tips.Count} tips.");
         }
         ImGui.SameLine();
@@ -438,9 +440,17 @@ public sealed class TipEditor
                 if (ImGui.Button(builtIn ? "Revert to built-in" : "Delete my tip"))
                 {
                     var tipId = draft.Id;
-                    Repository.RemoveFromEditorPack(tipId);
-                    Reselect();
-                    SetStatus(builtIn ? $"{tipId} is back to the built-in version." : $"Deleted {tipId}.");
+                    try
+                    {
+                        Repository.RemoveFromEditorPack(tipId);
+                        Reselect();
+                        SetStatus(builtIn ? $"{tipId} is back to the built-in version." : $"Deleted {tipId}.");
+                    }
+                    catch (Exception e)
+                    {
+                        Plugin.Log.Error(e, "Could not remove the tip");
+                        SetStatus($"Could not remove: {e.Message}", error: true);
+                    }
                 }
             }
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
