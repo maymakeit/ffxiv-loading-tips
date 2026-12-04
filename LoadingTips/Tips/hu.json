@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "language": "hu",
+  "tips": [
+    {
+      "id": "tank.face-away",
+      "text": "Fordítsd el a bosst a csapattól, hogy a cleave-ek és a farokcsapások csak téged találjanak el."
+    },
+    {
+      "id": "tank.healer-pace",
+      "text": "Olyan tempóban pullolj, amit a healer is bír. Jobb félni, mint megijedni."
+    },
+    {
+      "id": "tank.mit-early",
+      "text": "A tankbuster előtt használd a mitigációt. A cooldownok a már bekapott sebzést nem csinálják vissza."
+    },
+    {
+      "id": "tank.stance",
+      "text": "Te vagy a main tank? Ne felejtsd el bekapcsolni a tank stance-et, különben az aggro átvándorol a DPS-ekre."
+    },
+    {
+      "id": "tank.move-less",
+      "text": "Csak annyit mozgasd a bosst, amennyit muszáj. A melee DPS minden lépésnél sebzést veszít."
+    },
+    {
+      "id": "tank.wall-mit",
+      "text": "Nagy pullnál akkor mitigálj, amíg a pack összegyűlik, ne akkor, amikor már esik a HP-d."
+    },
+    {
+      "id": "tank.swap",
+      "text": "A pull előtt beszéld meg a co-tankkel a tank swap sorrendjét. A többit a Provoke és a Shirk elintézi."
+    },
+    {
+      "id": "tank.new-tank",
+      "text": "Sprout vagy, vagy most próbálod a tankolást? Szólj az elején. A csapat sokkal türelmesebb, ha tudja."
+    },
+    {
+      "id": "healer.dps-gcds",
+      "text": "A cél egy élő csapat, nem a tele HP-csíkok. A szabad GCD-ket sebzésre költsd."
+    },
+    {
+      "id": "healer.raise-healer",
+      "text": "Többen is meghaltak? Először a másik healert és a többi raise-elni tudó játékost hozd vissza, így megosztoztok a munkán."
+    },
+    {
+      "id": "healer.ogcd-first",
+      "text": "Az oGCD healek ingyen vannak. Használd őket, mielőtt GCD-t költesz gyógyításra."
+    },
+    {
+      "id": "healer.shield-timing",
+      "text": "A pajzs az ütés előtt megy fel. A regenek és a nagy healek utána jönnek."
+    },
+    {
+      "id": "healer.swift-raise",
+      "text": "Swiftcast, aztán Raise: így a mechanikák közepén sem kell hosszan castolnod, hogy visszahozz valakit."
+    },
+    {
+      "id": "healer.esuna",
+      "text": "A fehér csíkkal jelölt debuffokat le lehet szedni. Ezekre való az Esuna."
+    },
+    {
+      "id": "healer.ground-heals",
+      "text": "A földre rakott healt oda tedd, ahová a csapat stackelni fog, ne oda, ahol most állnak."
+    },
+    {
+      "id": "healer.dot",
+      "text": "Tartsd fent a DoT-odat. Egy hosszú harc alatt a healer sebzésének nagy részét adja."
+    },
+    {
+      "id": "healer.trust-hots",
+      "text": "Bízz a Regenekben és a többi HoT-ban. Lehet, hogy nem kell az az extra heal, de ha kétséges, castold el."
+    },
+    {
+      "id": "dps.positionals",
+      "text": "Az ellenség célkörén lévő jelölések mutatják a hátát és az oldalait. Oda mennek a positionalok."
+    },
+    {
+      "id": "dps.dont-pull",
+      "text": "Hagyd, hogy a tank pulloljon. Aki DPS-ként húz elsőnek, az lesz a tank, és a healer ezzel nem biztos, hogy egyetért."
+    },
+    {
+      "id": "dps.hitbox",
+      "text": "A boss célkörének szélén állj, ne benne. Így kevesebbet kell futnod, ha ki kell térned."
+    },
+    {
+      "id": "dps.ranged-move",
+      "text": "A physical ranged mozgás közben is tud támadni, ezért gyakran te vagy a legjobb jelölt a mozgós mechanikákra."
+    },
+    {
+      "id": "dps.ranged-heal-range",
+      "text": "Physical ranged: te messzire érsz, a healer AoE healjei viszont nem. Maradj elég közel, hogy elérjenek."
+    },
+    {
+      "id": "dps.addle-feint",
+      "text": "Az Addle és a Feint nem csak a tankoknak jár. Nagy raidwide-oknál használd, hogy könnyíts a healer dolgán."
+    },
+    {
+      "id": "dps.uptime",
+      "text": "Egy mechanika miatt elvesztett GCD nem gond. Egy halál sokkal többe kerül. Előbb élj túl, aztán rotálj."
+    },
+    {
+      "id": "dps.aoe",
+      "text": "Nagy trash pulloknál válts AoE támadásokra. A single target rotáció egy packen pazarolja a sebzést."
+    },
+    {
+      "id": "dps.interrupt",
+      "text": "A pulzáló cast bart meg lehet szakítani. Az Interject és a Head Graze pont erre való."
+    },
+    {
+      "id": "duty.greet",
+      "text": "Köszönj, amikor belépsz. Egy köszönés semmibe sem kerül, és megadja az egész run hangulatát."
+    },
+    {
+      "id": "duty.first-time",
+      "text": "Először vagy ebben a dutyban? Nyugodtan szólj. A legtöbb játékos szívesen elmagyarázza a mechanikákat."
+    },
+    {
+      "id": "duty.new-player",
+      "text": "Ha új játékos van a roulette-ben, az egész csapat bónuszt kap. Legyél vele kedves."
+    },
+    {
+      "id": "duty.cutscenes",
+      "text": "Lehet, hogy valaki most látja először az átvezetőket. Egy kis várakozás nem árt."
+    },
+    {
+      "id": "duty.ask-advice",
+      "text": "Nem mindenki kér tanácsot. Kérdezd meg, mielőtt tippeket adsz, és maradj barátságos."
+    },
+    {
+      "id": "duty.leave-early",
+      "text": "Ha korán kilépsz egy dutyból, büntetést kapsz, a csapat többi tagja pedig hosszú várakozást."
+    },
+    {
+      "id": "duty.wait-load",
+      "text": "Pull előtt várd meg az egész csapatot. Lehet, hogy valaki még egy ilyen töltőképernyőt néz."
+    },
+    {
+      "id": "duty.commend",
+      "text": "Dicsérd meg (commend) azt, aki a legtöbbet segített. Ingyen köszönet, és többet jelent, mint gondolnád."
+    },
+    {
+      "id": "duty.votekick",
+      "text": "A vote kick valódi problémákra való, nem arra, aki még tanulja a játékot."
+    },
+    {
+      "id": "duty.pass-owned",
+      "text": "Már megvan az a minion vagy orchestrion roll? Passzold, hogy olyan kapja meg, akinek még nincs."
+    },
+    {
+      "id": "duty.try-tanking",
+      "text": "Lassúnak érzed a tempót? Próbáld ki egyszer a tankolást. Megtanulod a dungeonöket, és gyorsan jön a queue."
+    },
+    {
+      "id": "duty.dc",
+      "text": "A disconnect előfordul. A következő pull előtt adj egy kis időt annak, aki visszatért."
+    },
+    {
+      "id": "duty.stack-spread",
+      "text": "A stack marker azt jelenti: álljatok össze, a spread marker azt, hogy szét. Nem vagy biztos? Kövesd a csapatot."
+    },
+    {
+      "id": "duty.orange",
+      "text": "A narancssárga jelölés a földön mutatja, hová csap be a támadás. Lépj ki, mielőtt a cast bar véget ér."
+    },
+    {
+      "id": "duty.enemy-families",
+      "text": "Az ellenségcsaládok támadásai közösek: a morbol Bad Breath-t fúj, sok voidsent gaze-zel támad. Ismerd a lore-t, és térj ki."
+    },
+    {
+      "id": "qol.return",
+      "text": "A Return ingyen hazavisz. Állítsd a home pointodat egy sokat használt aetheryte-ra."
+    },
+    {
+      "id": "qol.favorites",
+      "text": "Jelöld kedvencnek az aetherytokat a Teleport menüben, így olcsóbb lesz odautazni."
+    },
+    {
+      "id": "qol.dresser",
+      "text": "A Glamour Dresserben tárolt ruhák helyet szabadítanak fel az inventoryban, és glamourként is felveheted őket."
+    },
+    {
+      "id": "qol.plates",
+      "text": "Köss egy glamour plate-et egy gearsethez, így jobváltáskor a kinézeted is vált."
+    },
+    {
+      "id": "qol.retainer-sell",
+      "text": "A retainereid eladják a tárgyaidat a market boardon, amíg te kalandozol."
+    },
+    {
+      "id": "qol.chocobo",
+      "text": "A chocobo társad tud tankolni, healelni vagy támadni. A stance-ét a companion menüben választhatod ki."
+    },
+    {
+      "id": "qol.hunting-log",
+      "text": "A Hunting Log könnyű tapasztalatot ad minden job első szintjein."
+    },
+    {
+      "id": "qol.status-hover",
+      "text": "Vidd az egeret bármelyik státusz ikonra, rajtad vagy az ellenfélen, és elolvashatod, mit csinál. Ismeretlen harcokban jól jön."
+    },
+    {
+      "id": "qol.desynth",
+      "text": "A desynthesis és a materia kinyerés a régi gearből hasznos dolgot csinál, nem bolti szemetet."
+    },
+    {
+      "id": "qol.mb-search",
+      "text": "Jobb klikk egy tárgyon, majd Search for Item: így megnézheted a market board kínálatát."
+    },
+    {
+      "id": "qol.autotranslate-tab",
+      "text": "Írd be egy szó elejét a chatbe, és nyomj Tabot. Az auto-translate olyan kifejezéseket ajánl, amit mindenki a saját nyelvén lát."
+    },
+    {
+      "id": "qol.autotranslate-arrows",
+      "text": "A zöld és piros nyilak közötti szöveg a chatben auto-translate. Más nyelvű játékosok a saját nyelvükön olvassák."
+    },
+    {
+      "id": "qol.camera",
+      "text": "Zoomolj ki a kamerával. Ha többet látsz a padlóból, sokkal könnyebb kikerülni a jelöléseket."
+    },
+    {
+      "id": "qol.battle-effects",
+      "text": "Vedd lejjebb a többi játékos battle effectjeit a beállításokban. Kevesebb csillogás mellett jobban látszanak a boss jelei."
+    },
+    {
+      "id": "qol.duty-support",
+      "text": "A Duty Supporttal sok story dungeont NPC-kkel csinálhatsz végig. Nincs queue, nincs nyomás."
+    },
+    {
+      "id": "community.jump-come-here",
+      "text": "Ha egy játékos egy helyben ugrál, az általában azt jelenti: „gyere ide” vagy „nézd ezt”. Nézd meg, mit talált."
+    },
+    {
+      "id": "community.sprout",
+      "text": "A név melletti zöld levél új játékost jelöl. A türelmes veteránokból lesz a jó játékosok következő generációja."
+    },
+    {
+      "id": "community.cs",
+      "text": "A „CS” a party chatben azt jelenti, hogy valaki átvezetőt néz. Várd meg pull előtt."
+    },
+    {
+      "id": "community.w2w",
+      "text": "A „W2W” a wall to wall rövidítése: a tank egyben behúz mindent a következő zárt kapuig."
+    },
+    {
+      "id": "community.kill-order",
+      "text": "Az ellenségek feletti számozott attack jelek a kill ordert mutatják. Először az 1-est üsd, aztán a 2-est, és így tovább."
+    },
+    {
+      "id": "community.gaze",
+      "text": "A szem ikon egy ellenség castján gaze támadást jelent. Fordíts neki hátat, mielőtt a cast véget ér."
+    },
+    {
+      "id": "community.slidecast",
+      "text": "Már a cast bar vége előtt elindulhatsz. Ezt hívják slidecastingnak, és így folyamatosak maradnak a castjaid."
+    },
+    {
+      "id": "community.o7",
+      "text": "Az „o/” a chatben integetés, az „o7” tisztelgés. Integess vissza, ingyen van."
+    },
+    {
+      "id": "community.fake-melee",
+      "text": "A „fake melee” azt jelenti, hogy egy ranged DPS melee távolságba áll, és átveszi a melee helyét egy mechanikában."
+    },
+    {
+      "id": "community.no-bonus",
+      "text": "A „no bonus” egy party listingben azt jelenti, hogy csak az csatlakozzon, aki már kivitte azt a harcot."
+    },
+    {
+      "id": "community.danger-dorito",
+      "text": "Ha a csapat egy háromszög jelet tesz valaki feje fölé, az a „danger dorito”: kövesd. Ő tudja a biztonságos helyeket."
+    },
+    {
+      "id": "lore.aetherytes",
+      "text": "A teleport díja nem adó: az ul'dahi befektetőket fizeti vissza, akik a Calamity után az aetherytok újjáépítését finanszírozták."
+    },
+    {
+      "id": "lore.primals",
+      "text": "Egy legyőzött primal visszatérhet: a hívőinek csak elég kristály és hit kell, hogy újra megidézzék."
+    },
+    {
+      "id": "lore.tonberries",
+      "text": "A tonberryk egykor emberek voltak. Nym népétől származnak, akiket egy furcsa kór nemzedékről nemzedékre zsugorított."
+    },
+    {
+      "id": "lore.the-ruby-sea",
+      "text": "A sahaginokkal ellentétben a kojinoknak nincs kopoltyújuk. A víz alatt varázslattal teremtett légbuborékokban élnek."
+    },
+    {
+      "id": "lore.coerthas",
+      "text": "Coerthas a Calamity előtt zöld erdőség volt. A végtelen hó csak a Calamityvel érkezett."
+    },
+    {
+      "id": "lore.kugane",
+      "text": "Hingashiban az aetheryte neve tenkonto, és csak a titokzatos Onishishu céh építhet vagy javíthat ilyet."
+    },
+    {
+      "id": "lore.idyllshire",
+      "text": "Idyllshire egy könyv mintájára épült: kapui a Prologue és az Epilogue, a köztük álló Cenotaph pedig a gerince."
+    },
+    {
+      "id": "lore.mor-dhona",
+      "text": "Revenant's Toll komor név: kevés falusi menekült el, mielőtt a lezuhanó léghajók maguk alá temették az otthonaikat."
+    },
+    {
+      "id": "lore.chimeras",
+      "text": "A természettudósok a kimérákat besorolhatatlannak tartják. Azys Lla sejteti, miért: valószínűleg az allagiak tenyésztették őket."
+    },
+    {
+      "id": "lore.rak-tika-greatwood",
+      "text": "Rak'tika óriásfái benőtték a Ronkai Birodalom fővárosát. Kőromjai ma is ott fekszenek a lombkorona alatt."
+    },
+    {
+      "id": "lore.labyrinthos",
+      "text": "A szögletes szőlő Labyrinthosban? Egy sharlayani kísérleti fajta, amit jól szállíthatóra nemesítettek, a kinézete meg mellékes."
+    },
+    {
+      "id": "lore.pictomancer",
+      "text": "A pictomancy Archon Relmig nyúlik vissza, egy vándor művészig, aki a botját egy elvarázsolt ecsetre cserélte."
+    },
+    {
+      "id": "lore.primals-2",
+      "text": "A tempering a testet is átformálja: Leviathan „vízbefúltjai” hullámlényszerűvé válnak, Ramuh sylphjeinek hosszú szakálla nő."
+    },
+    {
+      "id": "lore.aetherytes-2",
+      "text": "Az aetherytok a bolygó szilárddá vált aethere. Attunement közben a saját aethered megtanul rezonálni velük."
+    },
+    {
+      "id": "lore.la-noscea",
+      "text": "La Noscea egy navigátorról kapta a nevét, aki skorbutban halt meg, két nappal azelőtt, hogy hajója végre partot ért."
+    },
+    {
+      "id": "lore.samurai",
+      "text": "A samurai három Sen-je a Setsu, a Getsu és a Ka: hó, hold és virág, a japán évszakos művészet klasszikus hármasa."
+    },
+    {
+      "id": "lore.gridania",
+      "text": "Gridaniában a favágók csak olyan fát vághatnak ki, amit a Hearerek engednek, és minden kivágott fa helyett csemetét kell ültetniük."
+    },
+    {
+      "id": "lore.dravanian-hinterlands",
+      "text": "A Daggers sosem kapott új nevet: a sharlayani tudósok több nevet javasoltak, mint ahány kőoszlop áll ott."
+    },
+    {
+      "id": "lore.the-lochs",
+      "text": "A sós Loch Seld mélyén Skalla romjai fekszenek, egy kőváros, amit elnyelt az árvíz, amikor feltöltötte a szurdokát."
+    },
+    {
+      "id": "lore.ul-dah",
+      "text": "Ul'dah egy kútként kezdte: a lalafellek vizet találtak Thanalan száraz földje alatt, és köré nőtt egy város."
+    },
+    {
+      "id": "lore.il-mheg",
+      "text": "Il Mheg egykor Voeburt emberi királysága volt, amíg a Flood of Light el nem űzte az embereket, és be nem költöztek a tündérek."
+    },
+    {
+      "id": "lore.thavnair",
+      "text": "Radz-at-Han, a modern alkímia szülőhelye, szerződéssel tartotta távol Garlemaldot, nem hadsereggel."
+    },
+    {
+      "id": "lore.urqopacha",
+      "text": "Urqopacha neve az andoki kecsua nyelvből ered, és nagyjából azt jelenti: „a hegyláncok földje”."
+    },
+    {
+      "id": "lore.mor-dhona-2",
+      "text": "A Keeper of the Lake az Agrius garleai zászlóshajó roncsa, amely köré ma is egy hatalmas sárkány teste tekeredik."
+    },
+    {
+      "id": "lore.kugane-2",
+      "text": "Hingashiban hagyományosan meztelenül fürdenek, de a kozmopolita Kugane fürdőruhát kér a vendégeitől."
+    },
+    {
+      "id": "lore.primals-3",
+      "text": "Egy primal a föld életerejének elszívásával tartja fenn a testét. A dús vidék egy megidézés közelében pusztasággá aszalódhat."
+    },
+    {
+      "id": "lore.dragoon",
+      "text": "A dragoon képességei a skandináv mitológiából merítenek: Geirskogul egy valkűr, Nastrond a csarnok, ahol Nidhogg a holtakat rágja."
+    },
+    {
+      "id": "lore.dravanian-hinterlands-2",
+      "text": "A sharlayaniak évek alatt tervezték elhagyni Dravaniát, aztán Ala Mhigo eleste után egyetlen este alatt kiürítették a kolóniát."
+    },
+    {
+      "id": "lore.the-fringes",
+      "text": "A legenda szerint az első monk évtizedekig ütött egy hegyet, amíg a mélyedésből lett a Fist első temploma."
+    },
+    {
+      "id": "lore.ninja",
+      "text": "A ninja mudrái, a Ten, a Chi és a Jin, Eget, Földet és Embert jelentenek. Ha elrontod a jeleket, egy nyulat kapsz."
+    },
+    {
+      "id": "lore.viper",
+      "text": "A turali vadászok egy halálos kígyót tanulmányozva alkották meg a viper stílust, hogy szembeszállhassanak a rettegett tural vidraallal."
+    },
+    {
+      "id": "lore.limsa-lominsa",
+      "text": "Limsa Lominsában tilos a kalózkodás. A kaperkodás viszont nem, amíg a kifosztott hajó garleai."
+    },
+    {
+      "id": "lore.the-azim-steppe",
+      "text": "A Steppe-en a khaat tavat, a khaal folyót, a khaa forrást jelent. Az Azim Khaat egyszerűen Azim tava."
+    },
+    {
+      "id": "lore.yak-t-el",
+      "text": "Yak T'el kék medencéi cenoték: természetes kutak, amelyek akkor jönnek létre, amikor víz tölti meg a beszakadt víznyelőket."
+    },
+    {
+      "id": "lore.sea-of-clouds",
+      "text": "A Sea of Clouds wisentjeit húsért, tejért és bőrért akarták tenyészteni. A terv kudarcot vallott, és a csorda elvadult."
+    },
+    {
+      "id": "lore.calendar",
+      "text": "Egy eorzeai hold 32 napig tart, négy nyolcnapos hétig. Egy teljes eorzeai év nagyjából 18 és fél valódi nap alatt telik el."
+    },
+    {
+      "id": "lore.yanxia",
+      "text": "A Gensui-lánc népe a szokásos kettő helyett napi háromszor eszik, és ezzel dicsekszik is, a bőség jeleként."
+    },
+    {
+      "id": "lore.black-mage",
+      "text": "A fekete mágia az ötödik Astral Erában született. Mhach háborúja Amdaporral kimerítette a földet, és elhozta az egyik Umbral Erát."
+    },
+    {
+      "id": "lore.black-mage-hat",
+      "text": "A Black Mage széles kalapja Mhach öröksége: a szemet védte sok voidsent átkos tekintetétől."
+    },
+    {
+      "id": "lore.black-mage-eyecloth",
+      "text": "A voidsent tekintete olyan veszélyes volt, hogy egyes Black Mage kalapokhoz kendő is járt, amellyel az egyik szemet teljesen bekötötték."
+    },
+    {
+      "id": "lore.shatotto-hat",
+      "text": "Az első fekete mágusok, mint Shatotto, a varázslónő, valószínűleg sosem hordták a nagy kalapot. Az csak a voidmagic korában lett fontos."
+    },
+    {
+      "id": "lore.thavnair-2",
+      "text": "A Khadga óriási kardnak tűnik. A legenda szerint háborúra kovácsolták, aztán kőbe zárták, amikor a békét választották."
+    },
+    {
+      "id": "humor.lala-strides",
+      "text": "A partyd lalafellje nagy léptekkel halad a siker felé. Szó szerint."
+    },
+    {
+      "id": "humor.floor-tank",
+      "text": "Emlékeztető: a padló nem érvényes tank."
+    },
+    {
+      "id": "humor.df-bathroom",
+      "text": "A Duty Finder mindig akkor pattan fel, amikor kimész nasiért. A tudomány nem tudja megmagyarázni."
+    },
+    {
+      "id": "humor.rdm-raise",
+      "text": "Valahol egy Red Mage nagyon büszke az egyetlen raise-ére."
+    },
+    {
+      "id": "humor.retainer",
+      "text": "A retainered épp venture-ön van, és többet cipel, mint amit te valaha fel tudnál emelni."
+    },
+    {
+      "id": "humor.miqote-alts",
+      "text": "A partyd miqo'téjának statisztikailag legalább három altja van."
+    },
+    {
+      "id": "humor.moogle",
+      "text": "A moogle-öknek van véleménye a glamouredről. Csak túl udvariasak, hogy kimondják, kupo."
+    },
+    {
+      "id": "humor.jumper",
+      "text": "Az a játékos, aki végigugrálja a dungeont, nem tévedt el. Egyszerűen csak örül, hogy itt lehet."
+    },
+    {
+      "id": "humor.healer-buttons",
+      "text": "A healer nem hagy figyelmen kívül. A healer épp tizenhét gombot nyom egyszerre."
+    },
+    {
+      "id": "humor.repairs-vs-glamour",
+      "text": "Javításra költött gil: minimális. Glamourra költött gil: inkább ne beszéljünk róla."
+    },
+    {
+      "id": "humor.wipe",
+      "text": "Ez nem wipe. Ez taktikai padlóvizsgálat."
+    },
+    {
+      "id": "humor.chocobo-stable",
+      "text": "A chocobód türelmesen vár az istállóban. Megbocsát neked. Többnyire."
+    },
+    {
+      "id": "humor.hrothgar",
+      "text": "A hrothgarok bundája nem glamour kérdése. Egyszerűen ilyen jól néznek ki."
+    },
+    {
+      "id": "humor.warrior",
+      "text": "A Warrior annyit healeli magát, hogy a healernek van ideje gyönyörködni a tájban."
+    },
+    {
+      "id": "humor.bard",
+      "text": "A bardok mindenben zenét hallanak. Még a boss utolsó sikolyában is."
+    },
+    {
+      "id": "humor.blm",
+      "text": "A Black Mage-ek még mindig azon gondolkodnak, megéri-e kilépni abból a jelölésből."
+    },
+    {
+      "id": "humor.fishing",
+      "text": "Horgászat: az egyetlen tartalom, ahol a végső boss egy pisztráng, és ő nyer."
+    },
+    {
+      "id": "humor.ninja-run",
+      "text": "A ninják mindenhová futnak. Még senki sem látott egyet sétálni."
+    },
+    {
+      "id": "humor.housing",
+      "text": "Valahol egy játékos már negyedik órája rendezgeti ugyanazt a bútort."
+    },
+    {
+      "id": "humor.dancer",
+      "text": "Egy Dancer épp téged választott partnerének. Csak lazán."
+    },
+    {
+      "id": "humor.pikmin",
+      "text": "A danger doritót követve az egész csapat Pikminné válik. Maradjatok a vezető közelében, kicsikék."
+    }
+  ]
+}
