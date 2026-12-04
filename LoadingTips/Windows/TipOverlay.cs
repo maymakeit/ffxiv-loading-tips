@@ -88,7 +88,8 @@ public sealed class TipOverlay : Window
             ImGui.PopStyleColor();
         }
         ImGui.SameLine();
-        ImGui.TextWrapped(service.CurrentText ?? "");
+        using (Plugin.TipFont.PushFor(service.CurrentText))
+            ImGui.TextWrapped(service.CurrentText ?? "");
     }
 
     // In the login queue, sit lower so the box clears the queue dialog and anything drawn under it.

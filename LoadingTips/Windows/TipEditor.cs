@@ -483,6 +483,7 @@ public sealed class TipEditor
         using (ImRaii.PushColor(ImGuiCol.Text, over ? ErrorColor : ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]))
             ImGui.TextUnformatted($"{text.Length}/{TipValidator.MaxLength}");
         var size = new Vector2(-1, ImGui.GetTextLineHeight() * 3.2f + ImGui.GetStyle().FramePadding.Y * 2);
+        using var font = Plugin.TipFont.PushFor(text);
         if (ImGui.InputTextMultiline($"##{label}", ref text, 1000, size))
             set(text.Replace("\r", "").Replace("\n", " "));
     }
