@@ -179,6 +179,10 @@
       "text": "Deep dungeonben a saját felszerelésed alig számít, az aetherpool fegyvered és páncélod viszont igen. Ládákból fejlődnek."
     },
     {
+      "id": "duty.dd-wall-hug",
+      "text": "A deep dungeon csapdái ritkán vannak közvetlenül a fal mellett. Nincs pomander of sight? Haladj a fal mentén."
+    },
+    {
       "id": "qol.return",
       "text": "A Return ingyen hazavisz. Állítsd a home pointodat egy sokat használt aetheryte-ra."
     },

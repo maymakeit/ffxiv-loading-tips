@@ -822,6 +822,22 @@
       "text": "Your own gear barely matters in deep dungeons. Your aetherpool arm and armor do, and they grow as you find upgrades in chests."
     },
     {
+      "id": "duty.dd-wall-hug",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "deep-dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Deep dungeon traps rarely sit right against the walls. No pomander of sight? Hug the wall as you walk."
+    },
+    {
       "id": "qol.return",
       "kind": "practical",
       "roles": [
