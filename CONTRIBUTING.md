@@ -35,4 +35,14 @@ Edit the `text` for that id in the language's pack and open a PR. In the PR desc
 
 ### Adding a new language
 
-Create `LoadingTips/Tips/<code>.json` with `"language": "<code>"`. The plugin also needs to know about the language: add it to `TipLanguage` in `Configuration.cs` and to the language list in `TipRepository`. If you're not comfortable with the C# side, open the PR with just the JSON and say so; a maintainer will wire it up.
+Create `LoadingTips/Tips/<code>.json` with `"language": "<code>"`. The plugin also needs to know about the language: add it to `TipLanguage` in `Configuration.cs` and map it in `TipRepository.ResolveLanguage`. Bundled packs are found automatically. If you're not comfortable with the C# side, open the PR with just the JSON and say so; a maintainer will wire it up.
+
+## Writing tips in game
+
+The settings window (`/tips`) has a **Tip editor** tab. It lists every tip with filters, and lets you change text, tags, the expansion and a required quest, or add new tips. Saved changes go to `my-tips.json` (and `my-tips.<lang>.json` for translations) in your packs folder and override the bundled tips right away. A tip you changed is marked with `*`; hold Ctrl and click **Revert to built-in** to undo it.
+
+To contribute a tip, use the copy buttons: **Tip (en.json)** copies the tip object for `en.json`, the language buttons copy the entry for that language's pack, and **All my tips** copies your whole pack.
+
+### Your packs folder
+
+Any `*.json` file in the packs folder is loaded at startup, and again when you press **Reload packs** in the editor. The editor shows the folder's path; it is `pluginConfigs/LoadingTips/packs` in your Dalamud config folder. Packs use the same format as the bundled ones: an English pack adds tips or replaces bundled tips with the same id, and a pack in another language adds or replaces translations. Tips that fail validation are skipped and listed in the editor.

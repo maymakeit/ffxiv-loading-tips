@@ -13,10 +13,15 @@ public sealed class ConfigWindow : Window, IDisposable
 {
     private readonly Plugin plugin;
     private Configuration Config => plugin.Configuration;
+    private readonly TipEditor tipEditor;
 
     public ConfigWindow(Plugin plugin) : base("Loading Tips###LoadingTipsConfig")
     {
         this.plugin = plugin;
+        tipEditor = new TipEditor(plugin);
+        // Roomy enough for the tip editor on first open; remembered after that.
+        Size = new Vector2(780, 600);
+        SizeCondition = ImGuiCond.FirstUseEver;
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new Vector2(420, 300),
@@ -216,8 +221,5 @@ public sealed class ConfigWindow : Window, IDisposable
         _ => $"expansion {index}",
     };
 
-    private void DrawEditorTab()
-    {
-        ImGui.TextDisabled("The tip editor (EN/HU text, tags, expansion and quest picker, export) arrives in step 3.");
-    }
+    private void DrawEditorTab() => tipEditor.Draw();
 }

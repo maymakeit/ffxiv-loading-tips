@@ -5,7 +5,7 @@ namespace LoadingTips.Core;
 
 public sealed class TipPack
 {
-    public int SchemaVersion { get; set; }
+    public int SchemaVersion { get; set; } = 1;
     public string Language { get; set; } = "en";
     public List<Tip> Tips { get; set; } = [];
 }
@@ -23,6 +23,13 @@ public sealed class Tip
     public string? LastChecked { get; set; }
     public string Text { get; set; } = "";
 
+    /// <summary>Where the tip came from: "built-in", or the file name of the user pack that added or changed it.</summary>
+    [JsonIgnore]
+    public string Source { get; set; } = "built-in";
+
+    [JsonIgnore]
+    public bool IsBuiltIn => Source == "built-in";
+
     /// <summary>0 = ARR … 5 = DT, or -1 when the tip has no expansion.</summary>
     [JsonIgnore]
     public int ExpansionIndex => Expansion switch
@@ -34,5 +41,20 @@ public sealed class Tip
         "ew" => 4,
         "dt" => 5,
         _ => -1,
+    };
+
+    public Tip Clone() => new()
+    {
+        Id = Id,
+        Kind = Kind,
+        Roles = [.. Roles],
+        DpsTypes = [.. DpsTypes],
+        Duties = [.. Duties],
+        Expansion = Expansion,
+        Zones = [.. Zones],
+        RequiresQuest = RequiresQuest,
+        LastChecked = LastChecked,
+        Text = Text,
+        Source = Source,
     };
 }

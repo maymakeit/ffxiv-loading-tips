@@ -1,3 +1,4 @@
+using System.IO;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
@@ -36,7 +37,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
 
-        Repository = new TipRepository();
+        Repository = new TipRepository(Path.Combine(PluginInterface.ConfigDirectory.FullName, "packs"));
         Repository.Load();
         TipService = new TipService(Configuration, Repository);
 
