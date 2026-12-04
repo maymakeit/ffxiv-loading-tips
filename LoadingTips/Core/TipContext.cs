@@ -9,7 +9,7 @@ public sealed record TipContext
     /// <summary>"melee", "ranged" or "caster" for DPS jobs.</summary>
     public string? DpsType { get; init; }
 
-    /// <summary>Duty tag of the destination: "overworld", "dungeon", "trial", "raid", "pvp", "field", or null if unknown.</summary>
+    /// <summary>Duty tag of the destination: "overworld", "dungeon", "trial", "raid", "pvp", "field", "treasure", or null if unknown.</summary>
     public string? Duty { get; init; }
 
     public uint TerritoryId { get; init; }

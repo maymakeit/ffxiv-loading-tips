@@ -13,7 +13,7 @@ MAX_LEN = 140
 KINDS = {"practical", "lore", "humor"}
 ROLES = {"any", "tank", "healer", "dps"}
 DPS_TYPES = {"melee", "ranged", "caster"}
-DUTIES = {"any", "overworld", "dungeon", "trial", "raid", "alliance", "pvp", "field"}
+DUTIES = {"any", "overworld", "dungeon", "trial", "raid", "alliance", "pvp", "field", "treasure"}
 EXPANSIONS = {None, "arr", "hw", "sb", "shb", "ew", "dt"}
 
 root = pathlib.Path(__file__).resolve().parent.parent / "LoadingTips" / "Tips"

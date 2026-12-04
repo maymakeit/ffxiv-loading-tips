@@ -195,6 +195,9 @@ public sealed class TipEditor
             ImGui.OpenPopup("Discard changes?");
             openDiscardPopup = false;
         }
+        // Dalamud pushes the window's own opacity (set from its title bar menu) as the style alpha, and a popup
+        // inherits it, so the question came out faded. Draw it fully opaque.
+        using var opaque = ImRaii.PushStyle(ImGuiStyleVar.Alpha, 1f);
         using var popup = ImRaii.PopupModal("Discard changes?", ImGuiWindowFlags.AlwaysAutoResize);
         if (!popup)
             return;
@@ -292,7 +295,7 @@ public sealed class TipEditor
             DrawMultiChoice("DPS types", TipValidator.DpsTypes, draft.DpsTypes, exclusiveAny: false);
         if (!draft.Roles.Contains("dps"))
             draft.DpsTypes.Clear();
-        DrawMultiChoice("Duties", TipValidator.Duties, draft.Duties);
+        DrawMultiChoice("Duties", TipValidator.Duties, draft.Duties, describe: TipValidator.DutyDescription);
         DrawZones();
         DrawQuest();
 
@@ -365,7 +368,7 @@ public sealed class TipEditor
     }
 
     /// <summary>Checkboxes for a tag list. With exclusiveAny, "any" and the specific values rule each other out.</summary>
-    private static void DrawMultiChoice(string label, string[] options, List<string> values, bool exclusiveAny = true)
+    private static void DrawMultiChoice(string label, string[] options, List<string> values, bool exclusiveAny = true, Func<string, string>? describe = null)
     {
         ImGui.TextUnformatted($"{label}:");
         var style = ImGui.GetStyle();
@@ -378,7 +381,10 @@ public sealed class TipEditor
             if (ImGui.GetItemRectMax().X + style.ItemSpacing.X + width <= right)
                 ImGui.SameLine();
             var on = values.Contains(option);
-            if (!ImGui.Checkbox($"{option}##{label}", ref on))
+            var changed = ImGui.Checkbox($"{option}##{label}", ref on);
+            if (describe != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(describe(option));
+            if (!changed)
                 continue;
             if (on)
             {
