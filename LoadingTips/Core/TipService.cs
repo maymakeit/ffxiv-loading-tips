@@ -91,6 +91,22 @@ public sealed class TipService : IDisposable
             forcedUntil = DateTime.UtcNow + duration;
     }
 
+    /// <summary>Shows one given tip and text for a few seconds, for the editor's preview. Doesn't count it as seen.</summary>
+    public void Preview(Tip tip, string text, TimeSpan duration)
+    {
+        var now = DateTime.UtcNow;
+        Retire(now);
+        CurrentTip = tip;
+        CurrentText = text;
+        ShowReason = "forced";
+        Alpha = 1f;
+        IsShowing = true;
+        lingering = false;
+        tipShownAt = now;
+        forcedUntil = now + duration;
+        LastShowResult = $"preview: {tip.Id}";
+    }
+
     private void OnUpdate(IFramework framework)
     {
         var now = DateTime.UtcNow;

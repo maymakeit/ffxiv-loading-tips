@@ -537,6 +537,15 @@ public sealed class TipEditor
         }
 
         ImGui.SameLine();
+        using (ImRaii.Disabled(string.IsNullOrWhiteSpace(draft!.Text)))
+        {
+            if (ImGui.Button("Preview"))
+                Preview();
+        }
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip("Show this tip in the tip box for 8 seconds, as it is in the form (saved or not),\nin the tip language set in General.");
+
+        ImGui.SameLine();
         if (ImGui.Button("Discard changes"))
         {
             if (isNew)
@@ -607,6 +616,15 @@ public sealed class TipEditor
             Plugin.Log.Warning(e, "Could not open the packs folder with winebrowser");
             SetStatus($"Could not open the folder in your desktop's file manager: {e.Message}", error: true);
         }
+    }
+
+    private void Preview()
+    {
+        var language = TipRepository.ResolveLanguage(plugin.Configuration.Language);
+        var text = language == "en" ? draft!.Text : draftTranslations.GetValueOrDefault(language, "");
+        if (string.IsNullOrWhiteSpace(text))
+            text = draft!.Text;
+        plugin.TipService.Preview(draft!.Clone(), text.Trim(), TimeSpan.FromSeconds(8));
     }
 
     private void Copy(string json, string what)

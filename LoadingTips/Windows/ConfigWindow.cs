@@ -181,7 +181,6 @@ public sealed class ConfigWindow : Window, IDisposable
         if (territory != 0)
             ImGui.TextUnformatted($"Aetheryte attuned in this zone: {(PlayerLookup.HasAttunedAetheryteIn(territory) ? "yes" : "no")}");
         ImGui.TextUnformatted($"Client language: {Plugin.ClientState.ClientLanguage}, tip language: {TipRepository.ResolveLanguage(Config.Language)}");
-        ImGui.TextWrapped($"Font: {Plugin.TipFont.Describe()}; last tip text used the {Plugin.TipFont.LastChoice}");
 
         ImGui.Separator();
         var eligible = 0;

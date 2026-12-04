@@ -57,9 +57,6 @@ public sealed class TipFont : IDisposable
     public IFontHandle Main { get; }
     public IFontHandle Fallback { get; }
 
-    /// <summary>Which font the last <see cref="PushFor"/> chose, for the Debug tab.</summary>
-    public string LastChoice { get; private set; } = "none yet";
-
     /// <summary>The main font, for UI text that isn't tip text.</summary>
     public IDisposable Push() => Main.Push();
 
@@ -69,30 +66,14 @@ public sealed class TipFont : IDisposable
         if (string.IsNullOrEmpty(text) || !Fallback.Available)
             return Main.Push();
         var main = Main.Push();
-        var missing = FirstMissing(text);
-        if (missing == null)
-        {
-            LastChoice = "main font";
+        if (FirstMissing(text) == null)
             return main;
-        }
         main.Dispose();
-        LastChoice = $"fallback (main font has no '{missing}')";
         return Fallback.Push();
     }
 
     /// <summary>Whether the font currently pushed has a real glyph for the character (not the fallback mark).</summary>
     public static unsafe bool HasGlyph(char c) => ImGui.GetFont().FindGlyphNoFallback(c) != null;
-
-    /// <summary>A description of the main font for the Debug tab: build state and whether ő/ű are real glyphs.</summary>
-    public string Describe()
-    {
-        if (Main.LoadException is { } error)
-            return $"main font failed to build: {error.Message}";
-        if (!Main.Available)
-            return "main font not built yet";
-        using (Main.Push())
-            return $"main font has ő: {(HasGlyph('ő') ? "yes" : "no")}, ű: {(HasGlyph('ű') ? "yes" : "no")}, fallback mark: U+{(int)ImGui.GetFont().FallbackChar:X4}";
-    }
 
     private static char? FirstMissing(string text)
     {
