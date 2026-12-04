@@ -33,6 +33,7 @@ public sealed class ConfigWindow : Window, IDisposable
 
     public override void Draw()
     {
+        using var font = Plugin.TipFont.Push();
         using var tabs = ImRaii.TabBar("LoadingTipsTabs");
         if (!tabs) return;
 

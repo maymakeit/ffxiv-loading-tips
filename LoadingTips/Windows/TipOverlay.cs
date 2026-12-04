@@ -66,6 +66,7 @@ public sealed class TipOverlay : Window
 
     public override void Draw()
     {
+        using var font = Plugin.TipFont.Push();
         var kind = service.CurrentTip?.Kind;
         var accent = AccentFor(kind);
 

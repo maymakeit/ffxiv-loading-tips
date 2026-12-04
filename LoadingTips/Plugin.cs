@@ -29,6 +29,9 @@ public sealed class Plugin : IDalamudPlugin
     public TipRepository Repository { get; }
     public TipService TipService { get; }
 
+    /// <summary>UI font with ő/ű etc. filled in, for tip text in the overlay and the settings window.</summary>
+    internal static TipFont TipFont { get; private set; } = null!;
+
     private readonly WindowSystem windowSystem = new("LoadingTips");
     private readonly ConfigWindow configWindow;
     private readonly TipOverlay tipOverlay;
@@ -41,6 +44,7 @@ public sealed class Plugin : IDalamudPlugin
         Repository.Load();
         TipService = new TipService(Configuration, Repository);
 
+        TipFont = new TipFont();
         configWindow = new ConfigWindow(this);
         tipOverlay = new TipOverlay(TipService);
         windowSystem.AddWindow(configWindow);
@@ -66,6 +70,7 @@ public sealed class Plugin : IDalamudPlugin
 
         windowSystem.RemoveAllWindows();
         configWindow.Dispose();
+        TipFont.Dispose();
         TipService.Dispose();
 
         CommandManager.RemoveHandler(CommandName);
