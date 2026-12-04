@@ -13,7 +13,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -29,7 +32,9 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "dungeon"
+        "dungeon",
+        "field",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -48,7 +53,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -67,7 +75,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -86,7 +97,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -119,7 +133,8 @@
       "dpsTypes": [],
       "duties": [
         "raid",
-        "alliance"
+        "alliance",
+        "field"
       ],
       "expansion": null,
       "zones": [],
@@ -151,10 +166,14 @@
       ],
       "dpsTypes": [],
       "duties": [
+        "overworld",
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -173,7 +192,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -192,7 +214,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -208,10 +233,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "dungeon",
-        "trial",
-        "raid",
-        "alliance"
+        "any"
       ],
       "expansion": null,
       "zones": [],
@@ -230,7 +252,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -246,10 +271,14 @@
       ],
       "dpsTypes": [],
       "duties": [
+        "overworld",
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -265,10 +294,14 @@
       ],
       "dpsTypes": [],
       "duties": [
+        "overworld",
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -284,10 +317,14 @@
       ],
       "dpsTypes": [],
       "duties": [
+        "overworld",
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -306,7 +343,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -327,7 +367,8 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -364,7 +405,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -403,10 +447,7 @@
         "ranged"
       ],
       "duties": [
-        "dungeon",
-        "trial",
-        "raid",
-        "alliance"
+        "any"
       ],
       "expansion": null,
       "zones": [],
@@ -428,7 +469,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -447,7 +491,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -463,7 +510,10 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "dungeon"
+        "dungeon",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -485,7 +535,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -504,7 +557,11 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "pvp",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -561,7 +618,10 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -618,7 +678,9 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -656,7 +718,8 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -675,7 +738,8 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -711,7 +775,9 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -730,7 +796,8 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
@@ -746,10 +813,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "dungeon",
-        "trial",
-        "raid",
-        "alliance"
+        "any"
       ],
       "expansion": null,
       "zones": [],
@@ -845,7 +909,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "overworld"
       ],
       "expansion": null,
       "zones": [],
@@ -861,7 +925,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "overworld"
       ],
       "expansion": null,
       "zones": [],
@@ -893,7 +957,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "overworld"
       ],
       "expansion": null,
       "zones": [],
@@ -909,7 +973,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "overworld"
       ],
       "expansion": null,
       "zones": [],
@@ -989,7 +1053,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "any"
+        "overworld"
       ],
       "expansion": null,
       "zones": [],
@@ -1037,10 +1101,7 @@
       ],
       "dpsTypes": [],
       "duties": [
-        "dungeon",
-        "trial",
-        "raid",
-        "alliance"
+        "any"
       ],
       "expansion": null,
       "zones": [],
@@ -1058,7 +1119,10 @@
       "duties": [
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -1093,7 +1157,9 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -1128,7 +1194,8 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field"
       ],
       "expansion": null,
       "zones": [],
@@ -1163,7 +1230,9 @@
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -1179,10 +1248,14 @@
       ],
       "dpsTypes": [],
       "duties": [
+        "overworld",
         "dungeon",
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure",
+        "deep-dungeon"
       ],
       "expansion": null,
       "zones": [],
@@ -1201,10 +1274,7 @@
         "caster"
       ],
       "duties": [
-        "dungeon",
-        "trial",
-        "raid",
-        "alliance"
+        "any"
       ],
       "expansion": null,
       "zones": [],
@@ -1274,7 +1344,9 @@
       "duties": [
         "trial",
         "raid",
-        "alliance"
+        "alliance",
+        "field",
+        "treasure"
       ],
       "expansion": null,
       "zones": [],
