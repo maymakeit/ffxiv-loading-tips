@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -87,8 +88,12 @@ public sealed class TipEditor
         ImGui.SameLine();
         if (ImGui.Button("Open folder"))
             Util.OpenLink(Repository.PacksDirectory);
+        var wine = Util.IsWine();
+        if (wine && ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            OpenInDesktopFileManager(Repository.PacksDirectory);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Drop *.json packs here (same format as en.json). English packs add or replace tips by id;\npacks in another language add translations. Press Reload after changing files.");
+            ImGui.SetTooltip("Drop *.json packs here (same format as en.json). English packs add or replace tips by id;\npacks in another language add translations. Press Reload after changing files." +
+                             (wine ? "\n\nRight-click: open in your desktop's file manager instead of Wine's." : ""));
 
         foreach (var message in Repository.LoadMessages)
         {
@@ -581,6 +586,25 @@ public sealed class TipEditor
         {
             Plugin.Log.Error(e, "Could not save the tip");
             SetStatus($"Could not save: {e.Message}", error: true);
+        }
+    }
+
+    /// <summary>
+    /// Under Wine, hand the folder to the host desktop through winebrowser, which converts the path
+    /// and opens it with the desktop's default app (xdg-open on Linux, Finder on macOS).
+    /// </summary>
+    private void OpenInDesktopFileManager(string path)
+    {
+        try
+        {
+            var start = new ProcessStartInfo("winebrowser.exe") { UseShellExecute = false };
+            start.ArgumentList.Add(path);
+            Process.Start(start);
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.Warning(e, "Could not open the packs folder with winebrowser");
+            SetStatus($"Could not open the folder in your desktop's file manager: {e.Message}", error: true);
         }
     }
 
