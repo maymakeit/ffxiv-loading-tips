@@ -774,6 +774,54 @@
       "text": "Enemy families share attacks: morbols love Bad Breath, many voidsent use gaze attacks. Know the lore, dodge the move."
     },
     {
+      "id": "duty.dd-safety",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "deep-dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "In deep dungeons, a pomander of safety removes every trap on the floor. Handy before a long walk through unexplored rooms."
+    },
+    {
+      "id": "duty.dd-passage",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "deep-dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Deep dungeon floors don't need a full clear. The Cairn of Passage lights up once enough enemies are defeated."
+    },
+    {
+      "id": "duty.dd-aetherpool",
+      "kind": "practical",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "deep-dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Your own gear barely matters in deep dungeons. Your aetherpool arm and armor do, and they grow as you find upgrades in chests."
+    },
+    {
       "id": "qol.return",
       "kind": "practical",
       "roles": [
@@ -2279,6 +2327,22 @@
       "requiresQuest": null,
       "lastChecked": null,
       "text": "Following the danger dorito turns the whole party into Pikmin. Stay close to your leader, little ones."
+    },
+    {
+      "id": "humor.dd-mimic",
+      "kind": "humor",
+      "roles": [
+        "any"
+      ],
+      "dpsTypes": [],
+      "duties": [
+        "deep-dungeon"
+      ],
+      "expansion": null,
+      "zones": [],
+      "requiresQuest": null,
+      "lastChecked": null,
+      "text": "Deep dungeon chests are full of treasure. Most of them. Some are full of teeth."
     }
   ]
 }

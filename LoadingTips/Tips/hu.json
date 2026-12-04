@@ -167,6 +167,18 @@
       "text": "Az ellenségcsaládok támadásai közösek: a morbol Bad Breath-t fúj, sok voidsent gaze-zel támad. Ismerd a lore-t, és térj ki."
     },
     {
+      "id": "duty.dd-safety",
+      "text": "Deep dungeonben a pomander of safety eltünteti az emelet összes csapdáját. Jól jön, mielőtt végigsétálsz a felderítetlen termeken."
+    },
+    {
+      "id": "duty.dd-passage",
+      "text": "Deep dungeonben nem kell mindent kipucolni: a Cairn of Passage akkor kel életre, ha elég ellenfelet legyőztetek."
+    },
+    {
+      "id": "duty.dd-aetherpool",
+      "text": "Deep dungeonben a saját felszerelésed alig számít, az aetherpool fegyvered és páncélod viszont igen. Ládákból fejlődnek."
+    },
+    {
       "id": "qol.return",
       "text": "A Return ingyen hazavisz. Állítsd a home pointodat egy sokat használt aetheryte-ra."
     },
@@ -521,6 +533,10 @@
     {
       "id": "humor.pikmin",
       "text": "A danger doritót követve az egész csapat Pikminné válik. Maradjatok a vezető közelében, kicsikék."
+    },
+    {
+      "id": "humor.dd-mimic",
+      "text": "A deep dungeon ládái tele vannak kinccsel. A legtöbb. Némelyik inkább fogakkal."
     }
   ]
 }
