@@ -40,8 +40,8 @@ public static class TerritoryLookup
             28 => "raid",     // Ultimate raids
             37 => "raid",     // Chaotic Alliance Raid
             6 => "pvp",
-            9 => "treasure",
-            21 => "deep-dungeon", // Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse  // Treasure Hunt: map dungeons like the Aquapolis, Uznair canals, Excitatron 6000
+            9 => "treasure",  // Treasure Hunt: map dungeons like the Aquapolis, Uznair canals, Excitatron 6000
+            21 => "deep-dungeon", // Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse
             26 => "field",    // Eureka
             29 => "field",    // Save the Queen: Bozjan Southern Front, Zadnor, Delubrum Reginae
             38 => "field",    // Occult Crescent
