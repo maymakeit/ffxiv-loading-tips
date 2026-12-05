@@ -1,0 +1,47 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish a release. Dalamud installs and updates the plugin
+# from the repo.json attached to the latest release (see README).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: python tools/validate_tips.py
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Download Dalamud
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+          Expand-Archive -Force latest.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
+
+      - name: Version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ($tag -notmatch '^v(\d+)\.(\d+)\.(\d+)$') { throw "Tag $tag must look like v1.2.3" }
+          "version=$($Matches[1]).$($Matches[2]).$($Matches[3]).0" >> $env:GITHUB_OUTPUT
+
+      - name: Build
+        run: dotnet build LoadingTips/LoadingTips.csproj -c Release -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Write repo.json
+        run: python tools/make_repo_json.py LoadingTips/bin/Release/LoadingTips ${{ github.repository }} ${{ github.ref_name }}
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} --generate-notes LoadingTips/bin/Release/LoadingTips/latest.zip LoadingTips/bin/Release/LoadingTips/repo.json
