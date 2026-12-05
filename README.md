@@ -13,3 +13,7 @@ Early development. Type `/tips` in game to open the settings.
 3. In game, open `/xlsettings` → Experimental, add the full path to `LoadingTips/bin/x64/Release/LoadingTips/LoadingTips.dll` as a dev plugin location, then enable it in `/xlplugins` → Dev Tools.
 
 CI builds every pull request on Windows against the latest Dalamud.
+
+## Contributing
+
+New tips and translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

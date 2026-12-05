@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FFXIVClientStructs.FFXIV.Client.Game;
 
 namespace LoadingTips.Core;
 
@@ -51,6 +52,9 @@ public sealed class TipPicker
             config.Save();
     }
 
+    public static bool QuestDone(uint questId) =>
+        Plugin.ClientState.IsLoggedIn && QuestManager.IsQuestComplete(questId);
+
     public bool IsEligible(Tip tip, TipContext context) => Reason(tip, context) == null;
 
     /// <summary>Why a tip is filtered out for this context, or null when it can be shown.</summary>
@@ -93,9 +97,9 @@ public sealed class TipPicker
                 return "first visit";
         }
 
-        // Per-tip quest gates arrive with the quest check; until then hold those tips back.
-        if (tip.RequiresQuest != null)
-            return "quest gate";
+        // Per-tip quest gate: hidden until this character has finished the quest (and on the title screen).
+        if (tip.RequiresQuest is { } quest && !QuestDone(quest))
+            return "quest not done";
 
         return null;
     }

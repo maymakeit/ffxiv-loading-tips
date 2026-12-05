@@ -66,6 +66,7 @@ public sealed class TipOverlay : Window
 
     public override void Draw()
     {
+        using var font = Plugin.TipFont.Push();
         var kind = service.CurrentTip?.Kind;
         var accent = AccentFor(kind);
 
@@ -87,7 +88,8 @@ public sealed class TipOverlay : Window
             ImGui.PopStyleColor();
         }
         ImGui.SameLine();
-        ImGui.TextWrapped(service.CurrentText ?? "");
+        using (Plugin.TipFont.PushFor(service.CurrentText))
+            ImGui.TextWrapped(service.CurrentText ?? "");
     }
 
     // In the login queue, sit lower so the box clears the queue dialog and anything drawn under it.
@@ -95,7 +97,7 @@ public sealed class TipOverlay : Window
     private static float BottomFor(TipService service) =>
         service.ShowReason == "login queue" || service.FirstLoadAfterQueue ? 0.95f : 0.82f;
 
-    private static Vector4 AccentFor(string? kind) => kind switch
+    internal static Vector4 AccentFor(string? kind) => kind switch
     {
         "lore" => new Vector4(0.86f, 0.71f, 0.39f, 1f),  // parchment gold
         "humor" => new Vector4(0.93f, 0.55f, 0.72f, 1f), // soft pink
