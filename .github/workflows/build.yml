@@ -33,5 +33,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: LoadingTips
-          path: LoadingTips/bin/x64/Release/LoadingTips/
+          path: LoadingTips/bin/Release/LoadingTips/
           if-no-files-found: warn

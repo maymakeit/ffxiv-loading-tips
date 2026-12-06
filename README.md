@@ -2,9 +2,17 @@
 
 A Dalamud plugin for FINAL FANTASY XIV that shows a short tip on loading screens: practical role and duty tips, spoiler-safe lore about where you're going, and some affectionate community humor. English and Hungarian.
 
-## Status
+## Installing
 
-Early development. Type `/tips` in game to open the settings.
+1. In game, open `/xlsettings` → Experimental.
+2. Under Custom Plugin Repositories, add `https://github.com/maymakeit/ffxiv-loading-tips/releases/latest/download/repo.json`, tick Enabled and save.
+3. Open `/xlplugins`, search for Loading Tips and install it. Type `/tips` to open the settings.
+
+Updates arrive through `/xlplugins` like any other plugin.
+
+## Releasing
+
+No version bump in the code is needed. Push a tag like `v0.2.0` and the Release workflow builds the plugin with that version, then publishes a GitHub release with `latest.zip` and `repo.json`. The repo URL above always points at the newest release.
 
 ## Building
 
